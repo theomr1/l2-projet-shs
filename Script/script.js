@@ -1,34 +1,79 @@
-NB_ELEMENTS_PAR_REQUETES = 250;
-
-function Res() {
-    const xhr = new XMLHttpRequest();
-    let reponse;
-    xhr.open("GET", "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?select=Nom_du_Produit_en_Fran%C3%A7ais%2CChangement_climatique&size=200");
-    xhr.onreadystatechange = function () {
-        if (xhr.status === 200 && xhr.readyState === 4) {
-            reponse = JSON.parse(xhr.responseText)["total"];
-            let page = 1;
-            for (let i = 0; i <= reponse ; i += NB_ELEMENTS_PAR_REQUETES) {
-                const xhr = new XMLHttpRequest();
-                xhr.open("GET", "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?select=Nom_du_Produit_en_Fran%C3%A7ais%2CChangement_climatique&size="+ NB_ELEMENTS_PAR_REQUETES + "&page=" + page);
-                xhr.onreadystatechange = function () {
-                    if (xhr.status === 200 && xhr.readyState === 4) {
-                        const reponse = JSON.parse(xhr.responseText)["results"];
-                        const main = document.querySelector("main");
-                        for (const elt of reponse) {
-                            if (elt["Nom_du_Produit_en_Français"] !== undefined) {
-                                main.innerHTML += "<p>" + elt["Nom_du_Produit_en_Français"] + " : " +  elt["Changement_climatique"] + "</p>";
-                            }
-                        }
-                    }
-                };
-                xhr.send();
-                page += 1;
+function AfficherQuestion(num_question) {
+    main = document.querySelector("main");
+    main.innerHTML = "";
+    let objet_question = ""; let objet_reponse = "";
+    const objet_validation = "<button id=validation>Valider</button>";
+    if (num_question === 1) {
+        objet_question = "<h1>Quel est votre petit déjeuner ?</h1>";
+        objet_reponse = "<input type=checkbox name=Oeufs><label for=Oeufs>Oeufs</label><input type=checkbox name=Fromage><label for=Fromage>Fromage</label>";
+        main.innerHTML += objet_question + objet_reponse + objet_validation;
+        liste = main.querySelectorAll("input[type=checkbox]");
+        for (const checkbox of liste) {
+            checkbox.addEventListener("click", function cocher() {
+                checkbox.className = "cochee";
+                checkbox.removeEventListener("click", cocher);
+                checkbox.addEventListener("click", function decocher() {
+                    checkbox.removeAttribute("class");
+                    checkbox.removeEventListener("click", decocher);
+                    checkbox.addEventListener("click", cocher);
+                }
+                )
+            });
+        }
+    } else if (num_question === 2) {
+        objet_question = "<h1>Quel est ton nombre de kilomètres ?</h1>";
+        objet_reponse = "<input type=number></input>";
+        main.innerHTML += objet_question + objet_reponse + objet_validation;
+    }
+    const bouton_validation = main.querySelector("#validation");
+    bouton_validation.addEventListener("click", function () {
+        rep = TrouverReponseUtilisateur(num_question);
+        if (rep !== undefined) {
+            reponses.set(num_question, rep);
+            if (num_question < NB_QUESTIONS) {
+                AfficherQuestion(num_question + 1);
+            } else {
+                AfficherResultat(reponses);
             }
-        } 
-    };
-    xhr.send();
+        } else {
+            alert("Veuillez répondre à la question !");
+        }
+    })
 }
 
+function AfficherResultat(reponses) {
+    main = document.querySelector("main");
+    main.innerHTML = "";
+    objet_titre_resultat = "<h1>Résultat</h1>";
+    main.innerHTML += objet_titre_resultat;
+    score = CalculerScore(reponses);
+    objet_score = "<p>Score : " + score + "</p>";
+    main.innerHTML += objet_score;
+}
 
-Res();
+function TrouverReponseUtilisateur(num_question) {
+    if (num_question === 1) {
+        const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]:checked");
+        if (reponse_utilisateur.length === 0) {
+            return undefined;
+        } else {
+            return reponse_utilisateur;
+        }
+    }
+    return NaN;
+}
+
+function CalculerScore(reponses) {    
+    for (const _ in reponses) {
+        score += 1;
+    }
+    return score;
+}
+
+const NB_QUESTIONS = 2;
+let score = 0;
+const reponses = new Map();
+document.querySelector("#bouton_demarrer").addEventListener("click", function () {
+    AfficherQuestion(1);
+});
+
