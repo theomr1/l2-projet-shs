@@ -22,11 +22,18 @@ function AfficherQuestion(num_question) {
         }
     } else if (num_question === 2) {
         objet_question = "<h1>Quel est ton nombre de kilomètres ?</h1>";
-        objet_reponse = "<input type=number></input>";
+        objet_reponse = "<input type=number id=reponse></input>";
         main.innerHTML += objet_question + objet_reponse + objet_validation;
-    }
+        document.querySelector("#reponse").addEventListener("input", function verif() {
+            if (this.value <= 0) {
+                document.querySelector("#validation").disabled = true;
+            } else {
+                document.querySelector("#validation").disabled = false;
+            }
+        });
+    };
     const bouton_validation = main.querySelector("#validation");
-    bouton_validation.addEventListener("click", function () {
+    bouton_validation.addEventListener("click", function continuer() {
         rep = TrouverReponseUtilisateur(num_question);
         if (rep !== undefined) {
             reponses.set(num_question, rep);
