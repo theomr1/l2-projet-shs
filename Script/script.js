@@ -43,9 +43,9 @@ function AfficherQuestion(num_question) {
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
         rep = TrouverReponseUtilisateur(num_question);
-        if (rep !== undefined && ((typeof(rep) === Number && rep > 0) || (typeof(rep) === Array && rep.length > 0))) {
+        console.log(typeof(rep));
+        if (rep !== undefined && ((typeof(rep) === Number && rep > 0) || (typeof(rep) === Array && rep.length > 0) || (typeof(rep)))) {
             reponses.set(num_question, rep);
-            console.log(typeof(rep));
             if (num_question < NB_QUESTIONS) {
                 AfficherQuestion(num_question + 1);
             } else {
@@ -74,26 +74,19 @@ function TrouverReponseUtilisateur(num_question) {
         if (reponse_utilisateur.length === 0) {
             return undefined;
         } else {
-            const rep = [];
+            const rep = new Array();
             for (const checkbox of reponse_utilisateur) {
                 rep.push(checkbox.name)
             }
             return rep;
         }
-    } else if (num_question === 3) {
-        const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]:checked");
+    } else if (question.type == "number") {
+        const reponse_utilisateur = document.querySelector("input[type=number]").value;
         if (reponse_utilisateur.length !== 1) {
             return undefined;
         } else {
-            return reponse_utilisateur[0].name;
+            return parseInt(reponse_utilisateur);
         }
-    } else if (num_question === 4) {
-        const reponse_utilisateur = document.querySelector("#reponse").value;
-        reponse_utilisateur_int = parseInt(reponse_utilisateur);
-        console.log(reponses);
-        return reponse_utilisateur_int;
-    } else if (num_question === 5) {
-        console.log(reponses);
     }
     return NaN;
 }
