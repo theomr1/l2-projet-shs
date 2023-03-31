@@ -20,12 +20,12 @@ nav ul li a {
     padding:0.5em; 
     text-align: center; 
     background-color:white; 
-    color:lightgreen;
+    color:#1DCD18;
     text-decoration: none;
 }
 
 nav ul li a:hover{
-    background-color: lightgreen;
+    background-color: #1DCD18;
     color:white;
 }
 
@@ -44,7 +44,7 @@ h1{
     text-align: center;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     justify-content: center;
-    background-color:lightgreen;
+    background-color:#1DCD18;
     color: white;
     font-size: 30px;
 }
