@@ -53,3 +53,23 @@ p{
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-size: 15px;
 }
+
+body *::selection {
+    background-color: #1DCD18;
+    color: white;
+}
+
+body h1::selection {
+    background-color: lightgreen;
+    color: black;
+}
+
+a {
+    color: #23524f;
+    text-decoration: none;
+}
+
+a:hover {
+    position: relative;
+    bottom: 3px;
+}
