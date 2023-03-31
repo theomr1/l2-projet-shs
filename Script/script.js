@@ -53,18 +53,20 @@ const ls_q = [
 
 function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
+    res+="<ul>"
     if (dico["type"]==="checkbox"){
         for (const i in dico["reponse"]){
-            res+="<input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
+            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
         }
     } else if (dico["type"]==="number") {
-        res += "<input type=number id="+dico["id"]+"></input>"
+        res += "<div class=centrer><input type=number id="+dico["id"]+"></input></div></br>"
     } else if (dico["type"] === "radio") {
         for (const i in dico["reponse"]){
-            res+="<input type=radio name=rep id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
+            res+="<li><input type=radio name=rep id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
         }
     }
-    const bouton_validation = "<button id=validation>Valider</button>";
+    res+="</ul>"
+    const bouton_validation = "<div class=centrer><button id=validation>Valider</button></div>";
     res += bouton_validation;
     return res
 }
