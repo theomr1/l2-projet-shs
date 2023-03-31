@@ -1,3 +1,37 @@
+//TESS//
+const ls_q = [
+    {question: "Quel est votre petit déjeuner ?",
+    reponse: ["Oeufs","Fromage"],
+    id : ["oeufs","fromage"],
+    type : "checkbox"},
+    {question: "Quel est votre boisson du matin?",
+    reponse: ["Jus de fruits","Café","Thé","Chocolat Chaud","Eau","Je ne bois pas"],
+    id :["jus","cafe","the","chocolat","eau","pieds","rien"],
+    type : "checkbox"},
+    {question: "Quel est ton moyen de transport ?",
+    reponse: ["Voiture","Train","Métro/TramWay","Bus","Velo","A pieds","Je ne viens pas à la fac"],
+    id :["voiture","train","metro","bus","velo","pieds","rien"],
+    type : "checkbox"},
+    {question: "Quel est ton nombre de kilomètres ?",
+    id:"reponse",
+    type : "number"},
+];
+
+function IntegrerQuestion(dico){
+    let res="<h1>"+dico["question"]+"</h1>";
+    if (dico["type"]==="checkbox"){
+        let i=0;
+        for (const elt of dico["reponse"]){
+            res+="<input type=checkbox name="+dico["id"][i]+"><label for="+dico["id"][i]+">"+elt+"</label>";
+            i+=1;
+        }
+    }else if (dico["type"]==="number"){
+        res+="<input type=number id="+dico["id"]+"></input>"
+
+    }
+}
+//
+
 function AfficherQuestion(num_question) {
     main = document.querySelector("main");
     main.innerHTML = "";
