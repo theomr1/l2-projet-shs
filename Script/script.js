@@ -1,4 +1,3 @@
-//TESS//
 const ls_q = [
     {question: "Quel est votre petit déjeuner ?",
     reponse: ["Oeufs","Fromage"],
@@ -6,12 +5,12 @@ const ls_q = [
     type : "checkbox"},
     {question: "Quel est votre boisson du matin?",
     reponse: ["Jus de fruits","Café","Thé","Chocolat Chaud","Eau","Je ne bois pas"],
-    id :["jus","cafe","the","chocolat","eau","pieds","rien"],
+    id :["jus","cafe","the","chocolat","eau","rien"],
     type : "checkbox"},
     {question: "Quel est ton moyen de transport ?",
     reponse: ["Voiture","Train","Métro/TramWay","Bus","Velo","A pieds","Je ne viens pas à la fac"],
     id :["voiture","train","metro","bus","velo","pieds","rien"],
-    type : "checkbox"},
+    type : "radio"},
     {question: "Quel est ton nombre de kilomètres ?",
     id:"reponse",
     type : "number"},
@@ -20,19 +19,20 @@ const ls_q = [
 function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
     if (dico["type"]==="checkbox"){
-        let i=0;
-        for (const elt of dico["reponse"]){
-            res+="<input type=checkbox name="+dico["id"][i]+"><label for="+dico["id"][i]+">"+elt+"</label>";
-            i+=1;
+        for (const i in dico["reponse"]){
+            res+="<input type=checkbox name="+dico["id"][i]+"><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
         }
     } else if (dico["type"]==="number") {
-        res+="<input type=number id="+dico["id"]+"></input>"
+        res += "<input type=number id="+dico["id"]+"></input>"
+    } else if (dico["type"] === "radio") {
+        for (const i in dico["reponse"]){
+            res+="<input type=radio name=rep id= " + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
+        }
     }
     const bouton_validation = "<button id=validation>Valider</button>";
     res += bouton_validation;
     return res
 }
-//
 
 function AfficherQuestion(num_question) {
     const question = ls_q[num_question-1];
@@ -43,9 +43,10 @@ function AfficherQuestion(num_question) {
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
         rep = TrouverReponseUtilisateur(num_question);
-        console.log(typeof(rep));
-        if (rep !== undefined && ((typeof(rep) === Number && rep > 0) || (typeof(rep) === Array && rep.length > 0) || (typeof(rep)))) {
+        console.log(typeof(rep));//
+        if (rep !== undefined && ((typeof(rep) === Number && rep > 0) || (typeof(rep) === Array && rep.length > 0) || (typeof(rep)===String && rep!==""))) {
             reponses.set(num_question, rep);
+            console.log(rep)//
             if (num_question < NB_QUESTIONS) {
                 AfficherQuestion(num_question + 1);
             } else {
@@ -87,8 +88,18 @@ function TrouverReponseUtilisateur(num_question) {
         } else {
             return parseInt(reponse_utilisateur);
         }
+    } else if (question.type == "radio") {
+        const reponse_utilisateur = document.querySelectorAll("input[type=radio]")
+        let i = 0; let rep="";
+        while (i < reponse_utilisateur.length &&rep==="") {
+            if (reponse_utilisateur[i].checked) {
+                rep = reponse_utilisateur[i].id
+            }
+            i += 1
+        }
+        return rep
     }
-    return NaN;
+    return;
 }
 
 function CalculerScore(reponses) {    
@@ -98,7 +109,7 @@ function CalculerScore(reponses) {
     return score;
 }
 
-const NB_QUESTIONS = 4;
+const NB_QUESTIONS = ls_q.length;
 let score = 0;
 const reponses = new Map();
 document.querySelector("#bouton_demarrer").addEventListener("click", function () {
