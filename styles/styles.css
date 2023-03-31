@@ -1,3 +1,7 @@
+body{
+    background-color: rgb(224, 246, 225);
+}
+
 header{
     border-bottom: 1px solid black;
 }
@@ -19,13 +23,13 @@ nav ul li a {
     margin:0.4em;  
     padding:0.5em; 
     text-align: center; 
-    background-color:white; 
-    color:#1DCD18;
+    background-color:rgb(224, 246, 225); 
+    color:#21b51c;
     text-decoration: none;
 }
 
 nav ul li a:hover{
-    background-color: #1DCD18;
+    background-color: #21b51c;
     color:white;
 }
 
@@ -44,7 +48,7 @@ h1{
     text-align: center;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     justify-content: center;
-    background-color:#1DCD18;
+    background-color:#21b51c;
     color: white;
     font-size: 30px;
 }
@@ -55,12 +59,12 @@ p{
 }
 
 body *::selection {
-    background-color: #1DCD18;
+    background-color: #21b51c;
     color: white;
 }
 
 body h1::selection {
-    background-color: lightgreen;
+    background-color: #21b51c;
     color: black;
 }
 
