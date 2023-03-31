@@ -38,7 +38,7 @@ function AfficherQuestion(num_question) {
                 document.querySelector("#validation").style.backgroundColor = "grey";
             } else {
                 document.querySelector("#validation").disabled = false;
-                document.querySelector("#validation").style.backgroundColor = "darkslategray";
+                document.querySelector("#validation").style.backgroundColor = "#1DCD18";
             }
         });
     } else if (num_question === 5) {
