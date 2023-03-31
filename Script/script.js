@@ -1,53 +1,71 @@
 const ls_q = [
-    {question: "Quel est votre petit déjeuner ?",
-    reponse: ["Céréales", "Tartines", "Fruits", "Viennoiseries", "Jambon", "Oeufs", "Je ne prends pas de petit déjeuner"],
-    id : ["cereales", "tartines", "fruits", "viennoiseries", "jambon", "oeufs", "rien"],
-    type : "checkbox"},
-    {question: "Quel est votre boisson du matin?",
-    reponse: ["Jus de fruits","Café","Thé","Chocolat Chaud","Eau","Je ne bois pas"],
-    id :["jus","cafe","the","chocolat","eau","rien"],
-    type : "checkbox"},
-    {question: "Quel est ton moyen de transport ?",
-    reponse: ["Voiture","Train","Métro/TramWay","Bus","Velo","A pieds","Je ne viens pas à la fac"],
-    id :["voiture","train","metro","bus","velo","pieds","rien"],
-    type : "radio"},
-    {question: "Quel est ton nombre de kilomètres ?",
-    id:"reponse",
-    type : "number"},
+    {
+        question: "Quel est votre petit déjeuner ?",
+        reponse: ["Céréales", "Tartines", "Fruits", "Viennoiseries", "Jambon", "Oeufs", "Je ne prends pas de petit déjeuner"],
+        id : ["cereales", "tartines", "fruits", "viennoiseries", "jambon", "oeufs", "rien"],
+        type : "checkbox",
+        apport : "nourriture",
+    },
+    {  
+        question: "Quel est votre boisson du matin?",
+        reponse: ["Jus de fruits","Café","Thé","Chocolat Chaud","Eau","Je ne bois pas"],
+        id :["jus","cafe","the","chocolat","eau","rien"],
+        type : "checkbox",
+        apport : "nourriture",
+    },
+    {
+        question: "Quel est ton moyen de transport ?",
+        reponse: ["Voiture","Train","Métro/TramWay","Bus","Velo","A pieds","Je ne viens pas à la fac"],
+        id :["voiture","train","metro","bus","velo","pieds","rien"],
+        type : "radio",
+        apport : "transport",
+    },
+    {
+        question: "Quel est ton nombre de kilomètres ?",
+        id:"reponse",
+        type : "number",
+        apport : "transport",
+    },
     {
         question: "Quelle est ton utilisation de ton ordi à la fac ?",
         reponse: ["Envoyer des mails", "Faire des recherches", "Utiliser des logiciels de traitement de texte"],
         id: ["mail", "recherche", "logiciel"],
         type: "checkbox",
+        apport : "ordinateur",
     },
     {
         question: "Consommes-tu des articles dans les machines à la fac ?",
         reponse: ["Oui", "Non"],
         id: ["oui", "rien"],
         type: "radio",
+        apport : "nourriture",
     },
     {
         question: "Que consommes-tu ?",
         reponse: ["Café", "Thé", "Chocolat chaud", "Snacks", "Bonbons"],
         id: ["cafe", "the", "chocolat", "snacks", "bonbons"],
         type: "nombre-checkbox",
+        apport: "nourriture"
     },
     {
         question: "Peux-tu nous décrire ton repas type ?",
         reponse: ["Viandes", "Poisson", "Féculents", "Légumes"],
         id: ["viandes", "poisson", "feculents", "legumes"],
         type: "checkbox",
+        apport: "nourriture"
     },
     {
         question: "Regardes-tu des films ou des séries sur les plateformes de streaming ?",
         reponse: ["Oui", "Non"],
         id: ["oui", "rien"],
         type: "radio",
+        apport: "ordinateur",
     },
     {
         question: "Combien d'heures y passes-tu par semaine ?",
         id: "reponse",
         type: "number",
+        apport: "ordinateur",
     },
 ];
 
@@ -164,8 +182,8 @@ function TrouverReponseUtilisateur(num_question) {
 }
 
 function CalculerScore(reponses) {    
-    for (const _ in reponses) {
-        score += 1;
+    for (const question in reponses) {
+        
     }
     return score;
 }
