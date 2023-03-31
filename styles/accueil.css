@@ -13,6 +13,12 @@ button{
     font-size: 20px;
 }
 
+button:hover {
+    background-color: lightgreen;
+    color: black;
+    border: 3px solid grey;
+}
+
 .centrer{
     display: flex;
     align-items: center;
