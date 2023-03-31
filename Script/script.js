@@ -169,7 +169,8 @@ function CalculerScore(reponses) {
 }
 
 function SkipQuestion(rep, num_question) {
-    if ([3,6,8].indexOf(num_question) && rep === "rien") {
+    console.log(num_question)
+    if ([3,6,9].indexOf(num_question) !== -1 && rep === "rien") {
         return num_question + 1;
     }
     return num_question
