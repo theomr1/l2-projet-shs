@@ -1,7 +1,7 @@
 const ls_q = [
     {question: "Quel est votre petit déjeuner ?",
-    reponse: ["Oeufs","Fromage"],
-    id : ["oeufs","fromage"],
+    reponse: ["Céréales", "Tartines", "Fruits", "Viennoiseries", "Jambon", "Oeufs", "Je ne prends pas de petit déjeuner"],
+    id : ["cereales", "tartines", "fruits", "viennoiseries", "jambon", "oeufs", "rien"],
     type : "checkbox"},
     {question: "Quel est votre boisson du matin?",
     reponse: ["Jus de fruits","Café","Thé","Chocolat Chaud","Eau","Je ne bois pas"],
