@@ -20,13 +20,13 @@ function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
     if (dico["type"]==="checkbox"){
         for (const i in dico["reponse"]){
-            res+="<input type=checkbox name="+dico["id"][i]+"><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
+            res+="<input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
         }
     } else if (dico["type"]==="number") {
         res += "<input type=number id="+dico["id"]+"></input>"
     } else if (dico["type"] === "radio") {
         for (const i in dico["reponse"]){
-            res+="<input type=radio name=rep id= " + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
+            res+="<input type=radio name=rep id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label>";
         }
     }
     const bouton_validation = "<button id=validation>Valider</button>";
@@ -40,13 +40,32 @@ function AfficherQuestion(num_question) {
     main.innerHTML = "";
     const html = IntegrerQuestion(question);
     main.innerHTML += html;
+    if (question.type === "checkbox") {
+        const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]");
+        if (question.id.indexOf("rien") !== -1) {
+            reponse_utilisateur[reponse_utilisateur.length - 1].addEventListener("click", function dechocher_les_autres() {
+                for (const checkbox of reponse_utilisateur) {
+                    if (checkbox != this && this.checked) {
+                        checkbox.checked = false;
+                    }
+                }
+            })
+            let reste = main.querySelectorAll("input[type=checkbox]:not(#rien)");
+            for (checkbox of reste) {
+                checkbox.addEventListener("click", function dechocher_rien() {
+                    if (this.checked) {
+                        reponse_utilisateur[reponse_utilisateur.length - 1].checked = false;
+                    }
+                })
+            }
+        } 
+    }
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
         rep = TrouverReponseUtilisateur(num_question);
-        console.log(typeof(rep));//
-        if (rep !== undefined && ((typeof(rep) === Number && rep > 0) || (typeof(rep) === Array && rep.length > 0) || (typeof(rep)===String && rep!==""))) {
+        console.log(rep);//
+        if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "")) {
             reponses.set(num_question, rep);
-            console.log(rep)//
             if (num_question < NB_QUESTIONS) {
                 AfficherQuestion(num_question + 1);
             } else {
@@ -72,6 +91,7 @@ function TrouverReponseUtilisateur(num_question) {
     const question = ls_q[num_question-1];
     if (question.type == "checkbox") {
         const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]:checked");
+        console.log(reponse_utilisateur)
         if (reponse_utilisateur.length === 0) {
             return undefined;
         } else {
@@ -115,4 +135,3 @@ const reponses = new Map();
 document.querySelector("#bouton_demarrer").addEventListener("click", function () {
     AfficherQuestion(1);
 });
-
