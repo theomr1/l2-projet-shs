@@ -1,3 +1,7 @@
+body{
+    background-color: rgb(224, 246, 225);
+}
+
 header{
     border-bottom: 1px solid black;
 }
@@ -19,7 +23,7 @@ nav ul li a {
     margin:0.4em;  
     padding:0.5em; 
     text-align: center; 
-    background-color:white; 
+    background-color:rgb(224, 246, 225); 
     color:#21b51c;
     text-decoration: none;
 }
