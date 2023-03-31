@@ -14,6 +14,41 @@ const ls_q = [
     {question: "Quel est ton nombre de kilomètres ?",
     id:"reponse",
     type : "number"},
+    {
+        question: "Quelle est ton utilisation de ton ordi à la fac ?",
+        reponse: ["Envoyer des mails", "Faire des recherches", "Utiliser des logiciels de traitement de texte"],
+        id: ["mail", "recherche", "logiciel"],
+        type: "checkbox",
+    },
+    {
+        question: "Consommes-tu des articles dans les machines à la fac ?",
+        reponse: ["Oui", "Non"],
+        id: ["oui", "rien"],
+        type: "radio",
+    },
+    {
+        question: "Que consommes-tu ?",
+        reponse: ["Café", "Thé", "Chocolat chaud", "Snacks", "Bonbons"],
+        id: ["cafe", "the", "chocolat", "snacks", "bonbons"],
+        type: "nombre-checkbox",
+    },
+    {
+        question: "Peux-tu nous décrire ton repas type ?",
+        reponse: ["Viandes", "Poisson", "Féculents", "Légumes"],
+        id: ["viandes", "poisson", "feculents", "legumes"],
+        type: "checkbox",
+    },
+    {
+        question: "Regardes-tu des films ou des séries sur les plateformes de streaming ?",
+        reponse: ["Oui", "Non"],
+        id: ["oui", "rien"],
+        type: "radio",
+    },
+    {
+        question: "Combien d'heures y passes-tu par semaine ?",
+        id: "reponse",
+        type: "number",
+    },
 ];
 
 function IntegrerQuestion(dico){
@@ -66,6 +101,7 @@ function AfficherQuestion(num_question) {
         console.log(rep);//
         if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "")) {
             reponses.set(num_question, rep);
+            num_question = SkipQuestion(rep, num_question);
             if (num_question < NB_QUESTIONS) {
                 AfficherQuestion(num_question + 1);
             } else {
@@ -99,11 +135,14 @@ function TrouverReponseUtilisateur(num_question) {
             for (const checkbox of reponse_utilisateur) {
                 rep.push(checkbox.name)
             }
+            if (rep.length === 1) {
+                return rep[0];
+            }
             return rep;
         }
     } else if (question.type == "number") {
         const reponse_utilisateur = document.querySelector("input[type=number]").value;
-        if (reponse_utilisateur.length !== 1) {
+        if (reponse_utilisateur.length <= 0) {
             return undefined;
         } else {
             return parseInt(reponse_utilisateur);
@@ -129,6 +168,12 @@ function CalculerScore(reponses) {
     return score;
 }
 
+function SkipQuestion(rep, num_question) {
+    if ([3,6,8].indexOf(num_question) && rep === "rien") {
+        return num_question + 1;
+    }
+    return num_question
+} 
 const NB_QUESTIONS = ls_q.length;
 let score = 0;
 const reponses = new Map();
