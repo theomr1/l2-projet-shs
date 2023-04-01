@@ -22,7 +22,7 @@ ul li {
     border-bottom: 1px solid black;
 }
 
-ul li:hover{
+main ul li:hover{
     background-color: #058d02;
     color:white; 
     box-shadow: 10px 5px 5px #1e4643 ;
