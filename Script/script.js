@@ -5,6 +5,7 @@ const ls_q = [
         id : ["cereales", "tartines", "fruits", "viennoiseries", "jambon", "oeufs", "rien"],
         type : "checkbox",
         apport : "nourriture",
+        ids_api : [32022, 7410, 13620, 7730, 28801, 22000, -1] //code AGB
     },
     {  
         question: "Quel est votre boisson du matin?",
@@ -12,6 +13,7 @@ const ls_q = [
         id :["jus","cafe","the","chocolat","eau","rien"],
         type : "checkbox",
         apport : "nourriture",
+        ids_api : [2011, 18071, 18020, 18101, 76080, -1]
     },
     {
         question: "Quel est ton moyen de transport ?",
@@ -38,7 +40,6 @@ const ls_q = [
         reponse: ["Oui", "Non"],
         id: ["oui", "rien"],
         type: "radio",
-        apport : "nourriture",
     },
     {
         question: "Que consommes-tu ?",
@@ -68,6 +69,7 @@ const ls_q = [
         apport: "ordinateur",
     },
 ];
+
 
 function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
@@ -122,9 +124,7 @@ function AfficherQuestion(num_question) {
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
         rep = TrouverReponseUtilisateur(num_question);
-        console.log("larep"+rep);//
-        console.log("typerep"+typeof(rep))//
-        if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || Object.keys(rep).length > 0)) {
+        if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || (typeof(rep) == "object" && Object.keys(rep).length > 0))) {
             reponses.set(num_question, rep);
             num_question = SkipQuestion(rep, num_question);
             if (num_question < NB_QUESTIONS) {
@@ -152,7 +152,6 @@ function TrouverReponseUtilisateur(num_question) {
     const question = ls_q[num_question-1];
     if (question.type == "checkbox") {
         const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]:checked");
-        console.log("reponse"+reponse_utilisateur)
         if (reponse_utilisateur.length === 0) {
             return undefined;
         } else {
@@ -185,7 +184,6 @@ function TrouverReponseUtilisateur(num_question) {
     }else if (question.type == "nombre-checkbox") {
         const ls_li = document.querySelectorAll("li");
         const reponse_utilisateur={}
-        console.log(Object.keys(reponse_utilisateur).length);
         for (uneLi of ls_li){
             if (uneLi.querySelector("input[type=checkbox]:checked")!==null){
                 const clef = uneLi.querySelector("input[type=checkbox]:checked").name;
@@ -202,20 +200,55 @@ function TrouverReponseUtilisateur(num_question) {
     return;
 }
 
-function CalculerScore(reponses) {    
-    for (const question in reponses) {
-        
+function CalculerScore(reponses) {   
+    let score = 0;
+    for (const question of reponses.keys()) {
+        const reponse_utilisateur = reponses.get(question)
+        if (ls_q[question-1].apport === "nourriture" && reponse_utilisateur !== "rien") {
+            if (typeof(reponse_utilisateur) === "string") {
+                const id_agb = ls_q[question-1].id_agb[ls_q[question-1].id.indexOf(reponse_utilisateur)];
+                const impact = RecupererImpactNourriture(id_agb);
+                score += impact;
+            } else if (Array.isArray(reponse_utilisateur)) {
+                for (const rep of reponse_utilisateur) {
+                    const id_agb = ls_q[question-1].id_agb[ls_q[question-1].id.indexOf(rep)];
+                    const impact = RecupererImpactNourriture(id_agb);
+                    score += impact;
+                }
+            } else if (typeof(reponse_utilisateur) === "object") {
+                for (const rep of Object.keys(reponse_utilisateur)) {
+                    const id_agb = ls_q[question-1].id_agb[ls_q[question-1].id.indexOf(rep)];
+                    const impact = RecupererImpactNourriture(id_agb);
+                    score += impact * reponse_utilisateur[rep];
+                }
+            }
+        }
+        console.log(score)
     }
     return score;
 }
 
+function RecupererImpactNourriture(id_agb) {
+    let impact = 0;
+    const xhr = new XMLHttpRequest()
+    xhr.open("GET", "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?select=Nom_du_Produit_en_Fran%C3%A7ais%2CChangement_climatique&q=" + id_agb)
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            const reponse = JSON.parse(xhr.responseText);
+            impact = reponse[0].Changement_climatique;
+            console.log(impact)
+        }
+    }
+    return impact;
+}
+
 function SkipQuestion(rep, num_question) {
-    console.log("numq"+num_question)
     if ([3,6,9].indexOf(num_question) !== -1 && rep === "rien") {
         return num_question + 1;
     }
     return num_question
 } 
+
 const NB_QUESTIONS = ls_q.length;
 let score = 0;
 const reponses = new Map();
