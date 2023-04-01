@@ -28,10 +28,39 @@ main ul li:hover{
     box-shadow: 10px 5px 5px #1e4643 ;
 }
 
-label{
+main ul {
     display: block;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    width: 100%;
+    margin: auto;
+}
+
+main ul li {
+    display: block;
+    position: relative;
+    color: black;
+    width: 40%;
+    height: 3em;
+    margin: auto;
+}
+
+main input[type="checkbox"] {
+    position: relative;
+    display: inline-block;
+    margin: auto;
+    width: 5%;
+}
+
+label {
+    position: relative;
+    display: inline-block;
+    margin: auto;
+    width: 90%;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    padding-right: auto;
     text-align: center;
-    margin-top: 0;
-    padding: 0%;
 }
 
