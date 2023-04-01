@@ -99,13 +99,13 @@ function AfficherQuestion(num_question) {
     main.innerHTML = "";
     const html = IntegrerQuestion(question);
     main.innerHTML += html;
+    const lis = main.querySelectorAll("li");
+    for (const li of lis) {
+        li.addEventListener("click", function () {
+            this.querySelector("input").checked = !this.querySelector("input").checked
+        })
+    }
     if (question.type === "checkbox") {
-        const lis = main.querySelectorAll("li");
-        for (const li of lis) {
-            li.addEventListener("click", function () {
-                this.querySelector("input").checked = !this.querySelector("input").checked
-            })
-        }
         const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]");
         if (question.id.indexOf("rien") !== -1) {
             reponse_utilisateur[reponse_utilisateur.length - 1].addEventListener("click", function dechocher_les_autres() {
