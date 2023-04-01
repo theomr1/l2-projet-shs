@@ -82,6 +82,10 @@ function IntegrerQuestion(dico){
         for (const i in dico["reponse"]){
             res+="<li><input type=radio name=rep id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
         }
+    }else if (dico["type"]==="nombre-checkbox"){
+        for (const i in dico["reponse"]){
+            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><input type=number id=reponse></input></li>";
+        }
     }
     res+="</ul>"
     const bouton_validation = "<div class=centrer><button id=validation>Valider</button></div>";
@@ -118,8 +122,9 @@ function AfficherQuestion(num_question) {
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
         rep = TrouverReponseUtilisateur(num_question);
-        console.log(rep);//
-        if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "")) {
+        console.log("larep"+rep);//
+        console.log("typerep"+typeof(rep))//
+        if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || Object.keys(rep).length > 0)) {
             reponses.set(num_question, rep);
             num_question = SkipQuestion(rep, num_question);
             if (num_question < NB_QUESTIONS) {
@@ -147,7 +152,7 @@ function TrouverReponseUtilisateur(num_question) {
     const question = ls_q[num_question-1];
     if (question.type == "checkbox") {
         const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]:checked");
-        console.log(reponse_utilisateur)
+        console.log("reponse"+reponse_utilisateur)
         if (reponse_utilisateur.length === 0) {
             return undefined;
         } else {
@@ -177,6 +182,22 @@ function TrouverReponseUtilisateur(num_question) {
             i += 1
         }
         return rep
+    }else if (question.type == "nombre-checkbox") {
+        const ls_li = document.querySelectorAll("li");
+        const reponse_utilisateur={}
+        console.log(Object.keys(reponse_utilisateur).length);
+        for (uneLi of ls_li){
+            if (uneLi.querySelector("input[type=checkbox]:checked")!==null){
+                const clef = uneLi.querySelector("input[type=checkbox]:checked").name;
+                const val = uneLi.querySelector("input[type=number]").value;
+                reponse_utilisateur[clef]=parseInt(val);
+            }
+        } 
+        if (reponse_utilisateur.length === 0) {
+            return undefined;
+        } else {
+            return reponse_utilisateur;
+        }
     }
     return;
 }
@@ -189,7 +210,7 @@ function CalculerScore(reponses) {
 }
 
 function SkipQuestion(rep, num_question) {
-    console.log(num_question)
+    console.log("numq"+num_question)
     if ([3,6,9].indexOf(num_question) !== -1 && rep === "rien") {
         return num_question + 1;
     }
