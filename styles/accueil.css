@@ -10,4 +10,28 @@ section{
     padding: 4px;
 }
 
+ul{
+    margin-left: 32%;
+    margin-right: 34%;
+}
+
+ul li {
+    list-style-type:none;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align:left;
+    border-bottom: 1px solid black;
+}
+
+ul li:hover{
+    background-color: #058d02;
+    color:white; 
+    box-shadow: 10px 5px 5px #1e4643 ;
+}
+
+label{
+    display: block;
+    text-align: center;
+    margin-top: 0;
+    padding: 0%;
+}
 

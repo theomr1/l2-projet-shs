@@ -84,7 +84,7 @@ function IntegrerQuestion(dico){
         }
     }else if (dico["type"]==="nombre-checkbox"){
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><input type=number id=reponse></input></li>";
+            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><div class=centrer><input type=number id=reponse></input></div></br></li>";
         }
     }
     res+="</ul>"

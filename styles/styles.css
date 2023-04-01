@@ -27,13 +27,14 @@ nav ul li a {
     padding:0.5em; 
     text-align: center; 
     background-color:rgb(224, 246, 225); 
-    color:#21b51c;
+    color:#058d02;
     text-decoration: none;
 }
 
 nav ul li a:hover{
-    background-color: #21b51c;
+    background-color: #058d02;
     color:white;
+    box-shadow: none;
 }
 
 footer {
@@ -51,7 +52,7 @@ h1{
     text-align: center;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     justify-content: center;
-    background-color:#21b51c;
+    background-color:#058d02;
     color: white;
     font-size: 30px;
 }
@@ -62,12 +63,12 @@ p{
 }
 
 body *::selection {
-    background-color: #21b51c;
+    background-color: #058d02;
     color: white;
 }
 
 body h1::selection {
-    background-color: #21b51c;
+    background-color: #058d02;
     color: black;
 }
 
@@ -83,9 +84,9 @@ a:hover {
 
 button{
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    background-color: #21b51c;
+    background-color: #058d02;
     color: white;
-    border-color: #21b51c;
+    border-color: #058d02;
     margin:10px 10px;
     padding: 10px;
     font-size: 20px;
@@ -103,27 +104,3 @@ button:hover {
     justify-content: center;
 }
 
-ul{
-    margin-left: 32%;
-    margin-right: 34%;
-}
-
-ul li {
-    list-style-type:none;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    text-align:left;
-    border-bottom: 1px solid black;
-}
-
-ul li:hover{
-    background-color: #21b51c;
-    color:white; 
-    box-shadow: 10px 5px 5px #23524f ;
-}
-
-label{
-    display: block;
-    text-align: center;
-    margin-top: 0;
-    padding: 0%;
-}
