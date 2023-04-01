@@ -99,12 +99,6 @@ function AfficherQuestion(num_question) {
     main.innerHTML = "";
     const html = IntegrerQuestion(question);
     main.innerHTML += html;
-    const lis = main.querySelectorAll("li");
-    for (const li of lis) {
-        li.addEventListener("click", function () {
-            this.querySelector("input").checked = !this.querySelector("input").checked
-        })
-    }
     if (question.type === "checkbox") {
         const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]");
         if (question.id.indexOf("rien") !== -1) {
