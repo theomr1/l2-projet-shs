@@ -46,14 +46,16 @@ const ls_q = [
         reponse: ["Café", "Thé", "Chocolat chaud", "Snacks", "Bonbons"],
         id: ["cafe", "the", "chocolat", "snacks", "bonbons"],
         type: "nombre-checkbox",
-        apport: "nourriture"
+        apport: "nourriture",
+        ids_api: [18163, 18020, 18104, 31000, 31003],
     },
     {
         question: "Peux-tu nous décrire ton repas type ?",
         reponse: ["Viandes", "Poisson", "Féculents", "Légumes"],
         id: ["viandes", "poisson", "feculents", "legumes"],
         type: "checkbox",
-        apport: "nourriture"
+        apport: "nourriture",
+        ids_api: [36003, 26054, 9810, 4021],
     },
     {
         question: "Regardes-tu des films ou des séries sur les plateformes de streaming ?",
@@ -204,41 +206,44 @@ function CalculerScore(reponses) {
     let score = 0;
     for (const question of reponses.keys()) {
         const reponse_utilisateur = reponses.get(question)
-        if (ls_q[question-1].apport === "nourriture" && reponse_utilisateur !== "rien") {
+        if (ls_q[question-1].apport === "nourriture") {
             if (typeof(reponse_utilisateur) === "string") {
-                const id_agb = ls_q[question-1].id_agb[ls_q[question-1].id.indexOf(reponse_utilisateur)];
+                const id_agb = ls_q[question-1].ids_api[ls_q[question-1]["id"].indexOf(reponse_utilisateur)];
                 const impact = RecupererImpactNourriture(id_agb);
                 score += impact;
             } else if (Array.isArray(reponse_utilisateur)) {
                 for (const rep of reponse_utilisateur) {
-                    const id_agb = ls_q[question-1].id_agb[ls_q[question-1].id.indexOf(rep)];
+                    const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
                     const impact = RecupererImpactNourriture(id_agb);
                     score += impact;
                 }
             } else if (typeof(reponse_utilisateur) === "object") {
                 for (const rep of Object.keys(reponse_utilisateur)) {
-                    const id_agb = ls_q[question-1].id_agb[ls_q[question-1].id.indexOf(rep)];
+                    const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
                     const impact = RecupererImpactNourriture(id_agb);
                     score += impact * reponse_utilisateur[rep];
                 }
             }
         }
-        console.log(score)
     }
     return score;
 }
 
 function RecupererImpactNourriture(id_agb) {
     let impact = 0;
+    if (id_agb === -1) {
+        return impact;
+    }
     const xhr = new XMLHttpRequest()
     xhr.open("GET", "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?select=Nom_du_Produit_en_Fran%C3%A7ais%2CChangement_climatique&q=" + id_agb)
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
-            const reponse = JSON.parse(xhr.responseText);
-            impact = reponse[0].Changement_climatique;
+            const reponse = JSON.parse(xhr.responseText)["results"][0];
+            impact = reponse["Changement_climatique"];
             console.log(impact)
         }
     }
+    xhr.send()
     return impact;
 }
 
