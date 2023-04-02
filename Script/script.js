@@ -72,6 +72,14 @@ const ls_q = [
     },
 ];
 
+pollution_transports = {
+
+}
+
+pollution_numerique = {
+    
+}
+
 
 function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
@@ -96,6 +104,8 @@ function IntegrerQuestion(dico){
     res += bouton_validation;
     return res
 }
+
+
 
 function AfficherQuestion(num_question) {
     const question = ls_q[num_question-1];
@@ -205,10 +215,10 @@ function TrouverReponseUtilisateur(num_question) {
 async function CalculerScore(reponses) {   
     let score = 0;
     if (reponses.has(1)) {
-        score += ScoreNourriture(reponses.get(1), 1)
+        score += await ScoreNourriture(reponses.get(1), 1)
     }
     if (reponses.has(2)) {
-        score += ScoreNourriture(reponses.get(2), 2)
+        score += await ScoreNourriture(reponses.get(2), 2)
     }
     if (reponses.has(3) && reponses.has(4)) {
         score += pollution_transports.get(reponses.get(3)) * reponses.get(4);
@@ -217,10 +227,10 @@ async function CalculerScore(reponses) {
         score += pollution_numerique.get(reponses.get(5));
     }
     if (reponses.has(7)) {
-        score += ScoreNourriture(reponses.get(7), 7)
+        score += await ScoreNourriture(reponses.get(7), 7)
     }
     if (reponses.has(8)) {
-        score += ScoreNourriture(reponses.get(8), 8)
+        score += await ScoreNourriture(reponses.get(8), 8)
     }
     if (reponses.has(9) && reponses.has(10)) {
         score += pollution_numerique.get(reponses.get(9)) * reponses.get(10);
