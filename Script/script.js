@@ -235,7 +235,7 @@ function RecupererImpactNourriture(id_agb) {
         return impact;
     }
     const xhr = new XMLHttpRequest()
-    xhr.open("GET", "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?select=Nom_du_Produit_en_Fran%C3%A7ais%2CChangement_climatique&q=" + id_agb)
+    xhr.open("GET", "https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/lines?select=Nom_du_Produit_en_Fran%C3%A7ais%2CChangement_climatique&q=" + id_agb, false)
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             const reponse = JSON.parse(xhr.responseText)["results"][0];
