@@ -204,28 +204,26 @@ function TrouverReponseUtilisateur(num_question) {
 
 async function CalculerScore(reponses) {   
     let score = 0;
-    for (const question of reponses.keys()) {
-        const reponse_utilisateur = reponses.get(question)
-        if (ls_q[question-1].apport === "nourriture") {
-            if (typeof(reponse_utilisateur) === "string") {
-                const id_agb = ls_q[question-1].ids_api[ls_q[question-1]["id"].indexOf(reponse_utilisateur)];
-                let impact = await RecupererImpactNourriture(id_agb);
-                score += impact;
-            } else if (Array.isArray(reponse_utilisateur)) {
-                for (const rep of reponse_utilisateur) {
-                    const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
-                    let impact = await RecupererImpactNourriture(id_agb);
-                    score += impact;
-                }
-            } else if (typeof(reponse_utilisateur) === "object") {
-                for (const rep of Object.keys(reponse_utilisateur)) {
-                    const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
-                    let impact = await RecupererImpactNourriture(id_agb);
-                    score += impact * reponse_utilisateur[rep];
-                }
-            }
-        }
-        console.log(score)
+    if (reponses.has(1)) {
+        score += ScoreNourriture(reponses.get(1), 1)
+    }
+    if (reponses.has(2)) {
+        score += ScoreNourriture(reponses.get(2), 2)
+    }
+    if (reponses.has(3) && reponses.has(4)) {
+        score += pollution_transports.get(reponses.get(3)) * reponses.get(4);
+    }
+    if (reponses.has(5)) {
+        score += pollution_numerique.get(reponses.get(5));
+    }
+    if (reponses.has(7)) {
+        score += ScoreNourriture(reponses.get(7), 7)
+    }
+    if (reponses.has(8)) {
+        score += ScoreNourriture(reponses.get(8), 8)
+    }
+    if (reponses.has(9) && reponses.has(10)) {
+        score += pollution_numerique.get(reponses.get(9)) * reponses.get(10);
     }
     return score;
 }
@@ -245,6 +243,28 @@ async function RecupererImpactNourriture(id_agb) {
         console.log(error);
         return error;
     }
+}
+
+async function ScoreNourriture(reponse_utilisateur, question) {
+    let score = 0
+    if (typeof(reponse_utilisateur) === "string") {
+        const id_agb = ls_q[question-1].ids_api[ls_q[question-1]["id"].indexOf(reponse_utilisateur)];
+        let impact = await RecupererImpactNourriture(id_agb);
+        score += impact;
+    } else if (Array.isArray(reponse_utilisateur)) {
+        for (const rep of reponse_utilisateur) {
+            const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
+            let impact = await RecupererImpactNourriture(id_agb);
+            score += impact;
+        }
+    } else if (typeof(reponse_utilisateur) === "object") {
+        for (const rep of Object.keys(reponse_utilisateur)) {
+            const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
+            let impact = await RecupererImpactNourriture(id_agb);
+            score += impact * reponse_utilisateur[rep];
+        }
+    }
+    return score
 }
 
 function SkipQuestion(rep, num_question) {
