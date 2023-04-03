@@ -46,30 +46,18 @@ main ul li {
     margin: auto;
 }
 
-main input[type="checkbox"] {
-    position: relative;
-    display: inline-block;
-    margin: auto;
-    width: 5%;
-}
-
-main ul li input[type="number"] {
+ul[id="checkbox"] input[type="checkbox"] {
     position: absolute;
-    display: inline-block;
-    top: 25%;
-    right: 5%;
-    margin: auto;
-    width: 5%;
+    left: 0;
+    top: 1em;
 }
 
-label {
+ul[id="checkbox"] label {
     position: relative;
-    display: inline-block;
+    display: block;
     margin: auto;
-    width: 80%;
+    text-align: center;
     padding-top: 1em;
     padding-bottom: 1em;
-    padding-right: auto;
-    text-align: center;
 }
 

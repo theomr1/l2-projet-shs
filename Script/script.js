@@ -83,23 +83,29 @@ pollution_numerique = {
 
 function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
-    res+="<ul>"
+    
     if (dico["type"]==="checkbox"){
+        res+="<ul id=checkbox>"
         for (const i in dico["reponse"]){
             res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
         }
+        res+="</ul>"
     } else if (dico["type"]==="number") {
         res += "<div class=centrer><input type=number id="+dico["id"]+"></input></div></br>"
     } else if (dico["type"] === "radio") {
+        res+="<ul id=radio>"
         for (const i in dico["reponse"]){
             res+="<li><input type=radio name=rep id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
         }
+        res+="</ul>"
     }else if (dico["type"]==="nombre-checkbox"){
+        res += "<ul id=nombre-checkbox>"
         for (const i in dico["reponse"]){
             res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><div class=centrer><input type=number id=reponse></input></div></br></li>";
         }
+        res += "</ul>"
     }
-    res+="</ul>"
+
     const bouton_validation = "<div class=centrer><button id=validation>Valider</button></div>";
     res += bouton_validation;
     return res
