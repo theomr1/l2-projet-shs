@@ -46,13 +46,20 @@ main ul li {
     margin: auto;
 }
 
-ul[id="checkbox"] input[type="checkbox"] {
+ul input[type="checkbox"], ul input[type="radio"] {
     position: absolute;
     left: 0;
     top: 1em;
 }
 
-ul[id="checkbox"] label {
+ul[id="nombre-checkbox"] input[type="number"] {
+    position: absolute;
+    right: 0;
+    top: 1em;
+    width: 3em;
+}
+
+ul label {
     position: relative;
     display: block;
     margin: auto;
