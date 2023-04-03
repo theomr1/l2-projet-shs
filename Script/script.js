@@ -29,6 +29,13 @@ const ls_q = [
         apport : "transport",
     },
     {
+        question:"Utilises-tu ton ordinateur à la fac ?",
+        type : "radio",
+        reponse : ["Oui","Non"],
+        id : ["oui","rien"],
+        apport : "ordinateur",
+    },
+    {
         question: "Quelle est ton utilisation de ton ordi à la fac ?",
         reponse: ["Envoyer des mails", "Faire des recherches", "Utiliser des logiciels de traitement de texte"],
         id: ["mail", "recherche", "logiciel"],
@@ -284,7 +291,7 @@ async function ScoreNourriture(reponse_utilisateur, question) {
 }
 
 function SkipQuestion(rep, num_question) {
-    if ([3,6,9].indexOf(num_question) !== -1 && rep === "rien") {
+    if ([3,5,7,10].indexOf(num_question) !== -1 && rep === "rien") {
         return num_question + 1;
     }
     return num_question
