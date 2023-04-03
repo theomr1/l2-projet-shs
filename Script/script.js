@@ -108,7 +108,7 @@ function IntegrerQuestion(dico){
     }else if (dico["type"]==="nombre-checkbox"){
         res += "<ul id=nombre-checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><div class=centrer><input type=number id=reponse></input></div></br></li>";
+            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><div class=centrer><input type=number id=reponse value=1></input></div></br></li>";
         }
         res += "</ul>"
     }
@@ -145,6 +145,25 @@ function AfficherQuestion(num_question) {
                 })
             }
         } 
+    }
+    if (question.type == "nombre-checkbox") {
+        const reponse_utilisateur = main.querySelectorAll("li")
+        for (const rep of reponse_utilisateur) {
+            const checkbox = rep.querySelector("input[type=checkbox]")
+            const entree_nombre = rep.querySelector("input[type=number]")
+            checkbox.addEventListener("input", () => {
+                if (checkbox.checked) {
+                    entree_nombre.style.display = "block";
+                } else {
+                    entree_nombre.style.display = "none";
+                }
+            })
+            entree_nombre.addEventListener("focusout", function () {
+                if (entree_nombre.value == "" || entree_nombre.value < 1) {
+                    entree_nombre.value = 1
+                }
+            })
+        }
     }
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
