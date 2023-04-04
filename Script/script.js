@@ -1,24 +1,115 @@
 const ls_q = [
     {
         question: "Quel est votre petit déjeuner ?",
-        reponse: ["Céréales", "Tartines", "Fruits", "Viennoiseries", "Jambon", "Oeufs", "Je ne prends pas de petit déjeuner"],
-        id : ["cereales", "tartines", "fruits", "viennoiseries", "jambon", "oeufs", "rien"],
+        reponse: [
+            {
+                nom:"Céréales",
+                id:"cereales",
+                id_api:32022,
+            },
+            {
+                nom:"Tartines",
+                id:"tartines",
+                id_api:7410,
+            },
+            {
+                nom:"Fruits",
+                id:"fruits",
+                id_api:13620,
+            },
+            {
+                nom:"Viennoiseries",
+                id:"viennoiseries",
+                id_api:7730,
+            },
+            {
+                nom:"Jambon",
+                id:"jambon",
+                id_api:28801,
+            },
+            {
+                nom:"Oeufs",
+                id:"oeufs",
+                id_api:22000,
+            },
+            {
+                nom:"Rien",
+                id:"rien",
+                id_api:-1,//code AGB
+            },
+        ],
         type : "checkbox",
         apport : "nourriture",
-        ids_api : [32022, 7410, 13620, 7730, 28801, 22000, -1] //code AGB
     },
     {  
         question: "Quel est votre boisson du matin?",
-        reponse: ["Jus de fruits","Café","Thé","Chocolat Chaud","Eau","Je ne bois pas"],
-        id :["jus","cafe","the","chocolat","eau","rien"],
+        reponse: [
+            {
+                nom:"Jus de fruits",
+                id:"jus",
+                id_api:2011,
+            },
+            {
+                nom:"Café",
+                id:"cafe",
+                id_api:18071,
+            },
+            {
+                nom:"Thé",
+                id:"the",
+                id_api:18020,
+            },
+            {
+                nom:"Chocolat Chaud",
+                id:"chocolat",
+                id_api:18101,
+            },
+            {
+                nom:"Eau",
+                id:"eau",
+                id_api:76080,
+            },
+            {
+                nom:"Je ne bois pas",
+                id:"rien",
+                id_api:-1,
+            },
+        ],
         type : "checkbox",
         apport : "nourriture",
-        ids_api : [2011, 18071, 18020, 18101, 76080, -1]
     },
     {
         question: "Quel est ton moyen de transport ?",
-        reponse: ["Voiture","Train","Métro/TramWay","Bus","Velo","A pieds","Je ne viens pas à la fac"],
-        id :["voiture","train","metro","bus","velo","pieds","rien"],
+        reponse: [
+            {
+                nom:"Voiture",
+                id:"voiture",
+            },
+            {
+                nom:"Train",
+                id:"train",
+            },
+            {
+                nom:"Métro/TramWay",
+                id:"metro",
+            },
+            {
+                nom:"Bus",
+                id:"bus",
+            },
+            {
+                nom:"Velo",
+                id:"velo",
+            },
+            {
+                nom:"A pieds",
+                id:"pieds",
+            },
+            {
+                nom:"Je ne viens pas à la fac",
+                id:"rien",
+            }
+    ],
         type : "radio",
         apport : "transport",
     },
@@ -31,43 +122,122 @@ const ls_q = [
     {
         question:"Utilises-tu ton ordinateur à la fac ?",
         type : "radio",
-        reponse : ["Oui","Non"],
-        id : ["oui","rien"],
+        reponse : [
+            {
+                nom:"Oui",
+                id:"oui",
+            },
+            {
+                nom:"Non",
+                id:"rien",
+            }
+        ],
         apport : "ordinateur",
     },
     {
         question: "Quelle est ton utilisation de ton ordi à la fac ?",
-        reponse: ["Envoyer des mails", "Faire des recherches", "Utiliser des logiciels de traitement de texte"],
-        id: ["mail", "recherche", "logiciel"],
+        reponse: [
+            {
+                nom:"Envoyer des mails",
+                id:"mail",
+            },
+            {
+                nom:"Faire des recherches",
+                id:"recherche"
+            },
+            {
+                nom:"Utiliser des logiciels de traitement de texte",
+                id:"logiciel",
+            },
+        ],
         type: "checkbox",
         apport : "ordinateur",
     },
     {
         question: "Consommes-tu des articles dans les machines à la fac ?",
-        reponse: ["Oui", "Non"],
-        id: ["oui", "rien"],
+        reponse: [
+            {
+                nom:"Oui",
+                id:"oui",
+            },
+            {
+                nom:"Non",
+                id:"rien",
+            },
+        ],
         type: "radio",
     },
     {
         question: "Que consommes-tu ?",
-        reponse: ["Café", "Thé", "Chocolat chaud", "Snacks", "Bonbons"],
-        id: ["cafe", "the", "chocolat", "snacks", "bonbons"],
+        reponse: [
+            {
+                nom:"Café",
+                id:"cafe",
+                id_api:18163,
+            },
+            {
+                nom:"Thé",
+                id:"the",
+                id_api:18020,
+            },
+            {
+                nom:"Chocolat chaud",
+                id:"chocolat",
+                id_api:18104,
+            },
+            {
+                nom:"Snacks",
+                id:"snacks",
+                id_api:31000,
+            },
+            {
+                nom:"Bonbons",
+                id:"bonbons",
+                id_api:31003,
+            }
+        ],
         type: "nombre-checkbox",
         apport: "nourriture",
-        ids_api: [18163, 18020, 18104, 31000, 31003],
     },
     {
         question: "Peux-tu nous décrire ton repas type ?",
-        reponse: ["Viandes", "Poisson", "Féculents", "Légumes"],
-        id: ["viandes", "poisson", "feculents", "legumes"],
+        reponse: [
+            {
+                nom:"Viandes",
+                id:"viandes",
+                id_api:36003,
+            },
+            {
+                nom:"Poisson",
+                id:"poisson",
+                id_api:26054,
+            },
+            {
+                nom:"Féculents",
+                id:"feculents",
+                id_api:9810,
+            },
+            {
+                nom:"Légumes",
+                id:"legumes",
+                id_api:4021,
+            }
+        ],
         type: "checkbox",
         apport: "nourriture",
-        ids_api: [36003, 26054, 9810, 4021],
     },
     {
         question: "Regardes-tu des films ou des séries sur les plateformes de streaming ?",
-        reponse: ["Oui", "Non"],
-        id: ["oui", "rien"],
+        reponse: [
+            {
+                nom:"Oui",
+                id:"oui",
+            },
+            {
+                nom:"Non",
+                id:"rien",
+            },
+        ],
         type: "radio",
         apport: "ordinateur",
     },
@@ -94,21 +264,21 @@ function IntegrerQuestion(dico){
     if (dico["type"]==="checkbox"){
         res+="<ul id=checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
+            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+">"+ dico["reponse"][i]["nom"]+"</label></li>";
         }
         res+="</ul>"
     } else if (dico["type"]==="number") {
-        res += "<div class=centrer><input type=number id="+dico["id"]+"></input></div></br>"
+        res += "<div class=centrer><input type=number id=reponse_number></input></div></br>"
     } else if (dico["type"] === "radio") {
         res+="<ul id=radio>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=radio name=rep id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label></li>";
+            res+="<li><input type=radio name=rep id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+">"+dico["reponse"][i]["nom"]+"</label></li>";
         }
         res+="</ul>"
     }else if (dico["type"]==="nombre-checkbox"){
         res += "<ul id=nombre-checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["id"][i] +" id=" + dico["id"][i] + "><label for="+dico["id"][i]+">"+dico["reponse"][i]+"</label><div class=centrer><input type=number id=reponse value=1></input></div></br></li>";
+            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+">"+dico["reponse"][i]["nom"]+"</label><div class=centrer><input type=number id=reponse value=1></input></div></br></li>";
         }
         res += "</ul>"
     }
@@ -128,7 +298,7 @@ function AfficherQuestion(num_question) {
     main.innerHTML += html;
     if (question.type === "checkbox") {
         const reponse_utilisateur = document.querySelectorAll("input[type=checkbox]");
-        if (question.id.indexOf("rien") !== -1) {
+        if (checkId(question, "rien") !== -1) {
             reponse_utilisateur[reponse_utilisateur.length - 1].addEventListener("click", function dechocher_les_autres() {
                 for (const checkbox of reponse_utilisateur) {
                     if (checkbox != this && this.checked) {
@@ -159,11 +329,20 @@ function AfficherQuestion(num_question) {
                 }
             })
             entree_nombre.addEventListener("focusout", function () {
-                if (entree_nombre.value == "" || entree_nombre.value < 1) {
+                if (entree_nombre.value == "" || entree_nombre.value < 1 || entree_nombre.value > 99) {
                     entree_nombre.value = 1
                 }
             })
         }
+    }
+    if (question.type == "number") {
+        const reponse_utilisateur = main.querySelector("input[type=number]")
+        reponse_utilisateur.value = 1
+        reponse_utilisateur.addEventListener("focusout", () => {
+            if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1) {
+                reponse_utilisateur.value = 1;
+            }
+        })
     }
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
@@ -252,21 +431,21 @@ async function CalculerScore(reponses) {
     if (reponses.has(2)) {
         score += await ScoreNourriture(reponses.get(2), 2)
     }
-    if (reponses.has(3) && reponses.has(4)) {
-        score += pollution_transports.get(reponses.get(3)) * reponses.get(4);
-    }
-    if (reponses.has(5)) {
-        score += pollution_numerique.get(reponses.get(5));
-    }
-    if (reponses.has(7)) {
-        score += await ScoreNourriture(reponses.get(7), 7)
-    }
+    // if (reponses.has(3) && reponses.has(4)) {
+    //     score += pollution_transports.get(reponses.get(3)) * reponses.get(4);
+    // }
+    // if (reponses.has(5)) {
+    //     score += pollution_numerique.get(reponses.get(5));
+    // }
     if (reponses.has(8)) {
         score += await ScoreNourriture(reponses.get(8), 8)
     }
-    if (reponses.has(9) && reponses.has(10)) {
-        score += pollution_numerique.get(reponses.get(9)) * reponses.get(10);
+    if (reponses.has(9)) {
+        score += await ScoreNourriture(reponses.get(9), 9)
     }
+    // if (reponses.has(9) && reponses.has(10)) {
+    //     score += pollution_numerique.get(reponses.get(9)) * reponses.get(10);
+    // }
     return score;
 }
 
@@ -289,19 +468,20 @@ async function RecupererImpactNourriture(id_agb) {
 
 async function ScoreNourriture(reponse_utilisateur, question) {
     let score = 0
+    question = ls_q[question - 1]
     if (typeof(reponse_utilisateur) === "string") {
-        const id_agb = ls_q[question-1].ids_api[ls_q[question-1]["id"].indexOf(reponse_utilisateur)];
+        const id_agb = findAGB(question, reponse_utilisateur);
         let impact = await RecupererImpactNourriture(id_agb);
         score += impact;
     } else if (Array.isArray(reponse_utilisateur)) {
         for (const rep of reponse_utilisateur) {
-            const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
+            const id_agb = findAGB(question, rep);
             let impact = await RecupererImpactNourriture(id_agb);
             score += impact;
         }
     } else if (typeof(reponse_utilisateur) === "object") {
         for (const rep of Object.keys(reponse_utilisateur)) {
-            const id_agb = ls_q[question-1].ids_api[ls_q[question-1].id.indexOf(rep)];
+            const id_agb = findAGB(question, rep);
             let impact = await RecupererImpactNourriture(id_agb);
             score += impact * reponse_utilisateur[rep];
         }
@@ -315,6 +495,25 @@ function SkipQuestion(rep, num_question) {
     }
     return num_question
 } 
+
+function checkId(question, id) {
+    const reponses = question["reponse"];
+    let resultat = -1;
+    let i = 0;
+    while (i < reponses.length && resultat == -1) {
+        if (reponses[i].id == id) {
+            resultat = i;
+        }
+        i += 1;
+    }
+    return resultat
+}
+
+function findAGB(question, reponse_utilisateur) {
+    indice = checkId(question, reponse_utilisateur)
+    return question["reponse"][indice].id_api
+}
+
 
 const NB_QUESTIONS = ls_q.length;
 let score = 0;
