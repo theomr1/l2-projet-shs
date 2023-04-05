@@ -4,11 +4,6 @@ section{
     padding: 4px;
 }
 
-main ul{
-    margin-left: 32%;
-    margin-right: 34%;
-}
-
 main ul li {
     list-style-type:none;
     font-family: Verdana, Geneva, Tahoma, sans-serif;

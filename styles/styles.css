@@ -56,6 +56,10 @@ footer p{
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+p:last-of-type {
+    margin-bottom: 10em;
+}
+
 h1{
     text-align: center;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
@@ -63,11 +67,15 @@ h1{
     background-color:#058d02;
     color: white;
     font-size: 30px;
+    margin-top: 2%;
+    margin-bottom: 5%;
 }
 
 p{
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-size: 15px;
+    margin-left: 10%;
+    margin-right: 10%;
 }
 
 body *::selection {
@@ -78,6 +86,11 @@ body *::selection {
 body h1::selection {
     background-color: #058d02;
     color: black;
+}
+
+body {
+    margin: 0;
+    padding: 0;
 }
 
 a {
