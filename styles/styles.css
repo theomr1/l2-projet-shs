@@ -44,6 +44,8 @@ nav ul li a:hover{
 }
 
 footer {
+    position: absolute;
+    bottom: 0%;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     border-top: 1px solid black;
     text-align: right;
@@ -52,8 +54,17 @@ footer {
 }
 
 footer p{
+    display: block;
+    text-align: right;
+    margin: 0%;
+    margin-top: 1em;
+    margin-right: 1em;
     font-size: 12px;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+p:last-of-type {
+    margin-bottom: 3em;
 }
 
 h1{
@@ -63,11 +74,23 @@ h1{
     background-color:#058d02;
     color: white;
     font-size: 30px;
+    margin-bottom: 1em;
 }
 
 p{
     font-family:Verdana, Geneva, Tahoma, sans-serif;
     font-size: 15px;
+    margin-left: 10%;
+    margin-right: 10%;
+    text-align: center;
+}
+
+p + p {
+    margin-top: 1em;
+}
+
+p + h2 {
+    margin-top: 1.5em;
 }
 
 body *::selection {
@@ -80,9 +103,16 @@ body h1::selection {
     color: black;
 }
 
+body {
+    margin: 0;
+    padding: 0;
+}
+
 a {
     color: #23524f;
     text-decoration: none;
+    font-weight: bold;
+    text-decoration: underline;
 }
 
 a:hover {

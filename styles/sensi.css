@@ -1,4 +1,15 @@
 main ul{
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 15px;
+    display: block;
+    padding: 0;
+    width: 75%;
+    margin: auto;
+}
+
+#source {
+    display: block;
+    text-align: right;
+    margin-right: 1em;
+    margin-top: 2em;
 }

@@ -1,0 +1,14 @@
+section {
+    margin: 0 10em;
+    padding: 0;
+}
+
+main p {
+    width: 50%;
+    text-align: center;
+    margin: 0;
+    margin-bottom: 2em;
+    padding: 0;
+    display: inline-block;
+}
+
