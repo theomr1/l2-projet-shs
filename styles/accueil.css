@@ -10,12 +10,12 @@ section{
     padding: 4px;
 }
 
-ul{
+main ul{
     margin-left: 32%;
     margin-right: 34%;
 }
 
-ul li {
+main ul li {
     list-style-type:none;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     text-align:left;
@@ -46,13 +46,13 @@ main ul li {
     margin: auto;
 }
 
-ul input[type="checkbox"], ul input[type="radio"] {
+main ul input[type="checkbox"], ul input[type="radio"] {
     position: absolute;
     left: 0;
     top: 1em;
 }
 
-ul[id="nombre-checkbox"] input[type="number"] {
+main ul[id="nombre-checkbox"] input[type="number"] {
     position: absolute;
     display: none;
     right: 0;
@@ -60,7 +60,7 @@ ul[id="nombre-checkbox"] input[type="number"] {
     width: 3em;
 }
 
-ul label {
+main ul label {
     position: relative;
     display: block;
     margin: auto;
