@@ -250,11 +250,20 @@ const ls_q = [
 ];
 
 pollution_transports = {
-
+    voiture:0.2,
+    train :0.03,
+    metro : 0.003,
+    bus :0.1,
+    velo :0,
+    pieds :0 
 }
 
 pollution_numerique = {
-    
+    mail: 0.02*33,
+    recherche: 0.01*2.6,
+    logiciel:0.005*12,
+    streaming:0.36,
+    telephone : 0.0007
 }
 
 
