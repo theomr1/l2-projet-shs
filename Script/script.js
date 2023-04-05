@@ -1,6 +1,6 @@
 const ls_q = [
     {
-        question: "Quel est votre petit déjeuner ?",
+        question: "Que manges-tu au petit déjeuner ?",
         reponse: [
             {
                 nom:"Céréales",
@@ -42,7 +42,7 @@ const ls_q = [
         apport : "nourriture",
     },
     {  
-        question: "Quel est votre boisson du matin?",
+        question: "Que bois-tu au petit dejeuner ?",
         reponse: [
             {
                 nom:"Jus de fruits",
@@ -79,7 +79,7 @@ const ls_q = [
         apport : "nourriture",
     },
     {
-        question: "Quel est ton moyen de transport ?",
+        question: "Comment te rends-tu à l'université ?",
         reponse: [
             {
                 nom:"Voiture",
@@ -114,13 +114,13 @@ const ls_q = [
         apport : "transport",
     },
     {
-        question: "Quel est ton nombre de kilomètres ?",
+        question: "Combien de kilomètres fais-tu par jour?",
         id:"reponse",
         type : "number",
         apport : "transport",
     },
     {
-        question:"Utilises-tu ton ordinateur à la fac ?",
+        question:"Utilises-tu ton ordinateur à l'université ?",
         type : "radio",
         reponse : [
             {
@@ -135,7 +135,7 @@ const ls_q = [
         apport : "ordinateur",
     },
     {
-        question: "Quelle est ton utilisation de ton ordi à la fac ?",
+        question: "Pourquoi utilises-tu ton ordinateur ?",
         reponse: [
             {
                 nom:"Envoyer des mails",
@@ -154,7 +154,7 @@ const ls_q = [
         apport : "ordinateur",
     },
     {
-        question: "Consommes-tu des articles dans les machines à la fac ?",
+        question: "Consommes-tu des articles dans les distributeurs de l'université ?",
         reponse: [
             {
                 nom:"Oui",
@@ -200,7 +200,7 @@ const ls_q = [
         apport: "nourriture",
     },
     {
-        question: "Peux-tu nous décrire ton repas type ?",
+        question: "Peux-tu nous décrire ton type de repas ?",
         reponse: [
             {
                 nom:"Viandes",
@@ -227,7 +227,7 @@ const ls_q = [
         apport: "nourriture",
     },
     {
-        question: "Regardes-tu des films ou des séries sur les plateformes de streaming ?",
+        question: "Regardes-tu des films ou des séries sur des plateformes de streaming ?",
         reponse: [
             {
                 nom:"Oui",
@@ -242,7 +242,7 @@ const ls_q = [
         apport: "ordinateur",
     },
     {
-        question: "Combien d'heures y passes-tu par semaine ?",
+        question: "Combien d'heures y passes-tu par jour ?",
         id: "reponse",
         type: "number",
         apport: "ordinateur",
