@@ -371,13 +371,21 @@ function AfficherQuestion(num_question) {
 }
 
 async function AfficherResultat(reponses) {
-    main = document.querySelector("main");
-    main.innerHTML = "";
-    objet_titre_resultat = "<h1>Résultat</h1>";
-    main.innerHTML += objet_titre_resultat;
     score = await CalculerScore(reponses);
-    objet_score = "<p>Score : " + score + "</p>";
-    main.innerHTML += objet_score;
+    main = document.querySelector("main");
+    main.innerHTML = ""
+    main.innerHTML = "<h1>Résultat</h1>";
+    let objet_section_resultat = "<section id=res"
+    if (score < 70) {
+        objet_section_resultat += " class=petite>"
+    } else if (score < 140) {
+        objet_section_resultat += " class=moy>"
+    } else {
+        objet_section_resultat += " class=grande>"
+    } //sources des limites : ChatGPT avec le prompt "Dis moi ce qu'est une faible, une moyenne et une forte émission de CO2 pour une personne en une semaine."
+    let objet_paragraphe_score = "<p>Score : " + Math.round(score,2) + "kg de CO2/semaine</p>";
+    objet_section_resultat += objet_paragraphe_score + "</section>"
+    main.innerHTML += objet_section_resultat
 }
 
 function TrouverReponseUtilisateur(num_question) {

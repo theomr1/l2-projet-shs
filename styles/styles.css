@@ -142,3 +142,7 @@ button:hover {
     justify-content: center;
 }
 
+em {
+    background-color: aquamarine;
+    font-style: normal;
+}

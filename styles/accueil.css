@@ -61,3 +61,21 @@ ul label {
     padding-bottom: 1em;
 }
 
+section[id=res] {
+    margin-top: 2em;
+    border-style: solid;
+    border-color: black;
+    border-width: 2px;
+}
+
+section[id=res][class=petite] {
+    background-color: #73e071;
+}
+
+section[id=res][class=moy] {
+    background-color: #c6e071;
+}
+
+section[id=res][class=grande] {
+    background-color: #fa5757;
+}
