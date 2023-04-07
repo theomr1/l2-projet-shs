@@ -452,7 +452,7 @@ async function CalculerScore(reponses) {
     if (reponses.has(3) && reponses.has(4)) {
         score += pollution_transports[reponses.get(3)] * reponses.get(4);
      }
-    if (reponses.has(5)) {
+    if (reponses.has(6)) {
         if (typeof(reponses.get(6))==="string"){
             score += pollution_numerique[reponses.get(6)];
         }else{
