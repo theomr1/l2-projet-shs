@@ -458,7 +458,7 @@ async function CalculerScore(reponses) {
         }else{
             for (const elt of reponses.get(6)) {
                 score += pollution_numerique[elt];
-            }  
+            }   // reponses.get(6).forEach(elt => score += pollution_numerique[elt])
         }
     }
     if (reponses.has(8)) {
