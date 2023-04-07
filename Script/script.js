@@ -245,6 +245,7 @@ const ls_q = [
         question: "Combien d'heures y passes-tu par jour ?",
         id: "reponse",
         type: "number",
+        sous_type: "heuresParJour",
         apport: "ordinateur",
     },
 ];
@@ -345,13 +346,23 @@ function AfficherQuestion(num_question) {
         }
     }
     if (question.type == "number") {
-        const reponse_utilisateur = main.querySelector("input[type=number]")
-        reponse_utilisateur.value = 1
-        reponse_utilisateur.addEventListener("focusout", () => {
-            if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1) {
-                reponse_utilisateur.value = 1;
-            }
-        })
+        if (question.sous_type === "heuresParJour") {
+            const reponse_utilisateur = main.querySelector("input[type=number]")
+            reponse_utilisateur.value = 1
+            reponse_utilisateur.addEventListener("focusout", () => {
+                if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1 || reponse_utilisateur.value > 23) {
+                    reponse_utilisateur.value = 1;
+                }
+            })
+        } else {
+            const reponse_utilisateur = main.querySelector("input[type=number]")
+            reponse_utilisateur.value = 1
+            reponse_utilisateur.addEventListener("focusout", () => {
+                if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1) {
+                    reponse_utilisateur.value = 1;
+                }
+            })
+        }
     }
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
