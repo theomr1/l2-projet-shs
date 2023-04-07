@@ -73,9 +73,15 @@ section[id=res][class=petite] {
 }
 
 section[id=res][class=moy] {
-    background-color: #c6e071;
+    background-color: #f7c756;
 }
 
 section[id=res][class=grande] {
     background-color: #fa5757;
+}
+
+main[id=text] section[id=res] p[id=score] strong {
+    font-size: 200%;
+    text-shadow: #1e4643;
+    text-decoration: underline;
 }

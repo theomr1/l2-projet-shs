@@ -383,9 +383,27 @@ async function AfficherResultat(reponses) {
     } else {
         objet_section_resultat += " class=grande>"
     } //sources des limites : ChatGPT avec le prompt "Dis moi ce qu'est une faible, une moyenne et une forte émission de CO2 pour une personne en une semaine."
-    let objet_paragraphe_score = "<p>Score : " + Math.round(score,2) + "kg de CO2/semaine</p>";
-    objet_section_resultat += objet_paragraphe_score + "</section>"
+    let titre_paragraphe_score = "<h2>Score</h2>";
+    let paragraphe_score =  "<p id=score><strong>" + Math.round(score) + "</strong></p>"
+    paragraphe_score += "<p>kg de CO2/semaine</p>"
+    objet_section_resultat += titre_paragraphe_score + paragraphe_score
+    objet_section_resultat += "</section>"
     main.innerHTML += objet_section_resultat
+
+    main.innerHTML += "<h1>Equivalents</h1>"
+    main.innerHTML += "<h2>Nourriture</h2>"
+    const ids_affiches = []
+    ls_q.forEach(question => {
+        if (question.apport == "nourriture") {
+            question.reponse.forEach(rep => {
+                if (ids_affiches.indexOf(rep.id) == -1 && rep.id != "rien") {
+                    RecupererImpactNourriture(rep.id_api).then(impact => {
+                        main.innerHTML += "<p>" + Math.round(score/impact) + " kg de " +  rep.nom + "</p>" 
+                    }).catch(erreur => console.log(erreur))
+                }
+            })
+        }
+    }) 
 }
 
 function TrouverReponseUtilisateur(num_question) {
@@ -540,7 +558,6 @@ function findAGB(question, reponse_utilisateur) {
 
 
 const NB_QUESTIONS = ls_q.length;
-let score = 0;
 const reponses = new Map();
 document.querySelector("#bouton_demarrer").addEventListener("click", function () {
     AfficherQuestion(1);
