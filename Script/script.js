@@ -391,19 +391,25 @@ async function AfficherResultat(reponses) {
     main.innerHTML += objet_section_resultat
 
     main.innerHTML += "<h1>Equivalents</h1>"
-    main.innerHTML += "<h2>Nourriture</h2>"
+    const section_equivalents_nourriture = document.createElement("section")
+    const titre_section_equivalents_nourriture = document.createElement("h2")
+    titre_section_equivalents_nourriture.textContent = "Nourriture"
+    section_equivalents_nourriture.append(titre_section_equivalents_nourriture)
     const ids_affiches = []
     ls_q.forEach(question => {
         if (question.apport == "nourriture") {
             question.reponse.forEach(rep => {
                 if (ids_affiches.indexOf(rep.id) == -1 && rep.id != "rien") {
                     RecupererImpactNourriture(rep.id_api).then(impact => {
-                        main.innerHTML += "<p>" + Math.round(score/impact) + " kg de " +  rep.nom + "</p>" 
+                        const paragraphe = document.createElement("p")
+                        paragraphe.textContent = Math.round(score/impact) + " kg de " +  rep.nom
+                        section_equivalents_nourriture.append(paragraphe)
                     }).catch(erreur => console.log(erreur))
                 }
             })
         }
     }) 
+    main.append(section_equivalents_nourriture)
 }
 
 function TrouverReponseUtilisateur(num_question) {
