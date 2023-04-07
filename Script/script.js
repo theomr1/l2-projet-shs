@@ -440,7 +440,8 @@ function TrouverReponseUtilisateur(num_question) {
     return;
 }
 
-async function CalculerScore(reponses) {   
+async function CalculerScore(reponses) { 
+    console.log(reponses);
     let score = 0;
     if (reponses.has(1)) {
         score += await ScoreNourriture(reponses.get(1), 1)
@@ -448,21 +449,27 @@ async function CalculerScore(reponses) {
     if (reponses.has(2)) {
         score += await ScoreNourriture(reponses.get(2), 2)
     }
-    // if (reponses.has(3) && reponses.has(4)) {
-    //     score += pollution_transports.get(reponses.get(3)) * reponses.get(4);
-    // }
-    // if (reponses.has(5)) {
-    //     score += pollution_numerique.get(reponses.get(5));
-    // }
+    if (reponses.has(3) && reponses.has(4)) {
+        score += pollution_transports[reponses.get(3)] * reponses.get(4);
+     }
+    if (reponses.has(5)) {
+        if (typeof(reponses.get(6))==="string"){
+            score += pollution_numerique[reponses.get(6)];
+        }else{
+            for (const elt of reponses.get(6)) {
+                score += pollution_numerique[elt];
+            }  
+        }
+    }
     if (reponses.has(8)) {
         score += await ScoreNourriture(reponses.get(8), 8)
     }
     if (reponses.has(9)) {
         score += await ScoreNourriture(reponses.get(9), 9)
     }
-    // if (reponses.has(9) && reponses.has(10)) {
-    //     score += pollution_numerique.get(reponses.get(9)) * reponses.get(10);
-    // }
+    if (reponses.has(10) && reponses.has(11)) {
+        score += pollution_numerique["streaming"] * reponses.get(11);
+    }
     return score;
 }
 
