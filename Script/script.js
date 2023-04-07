@@ -405,6 +405,7 @@ async function AfficherResultat(reponses) {
                         paragraphe.textContent = Math.round(score/impact) + " kg de " +  rep.nom
                         section_equivalents_nourriture.append(paragraphe)
                     }).catch(erreur => console.log(erreur))
+                    ids_affiches.push(rep.id)
                 }
             })
         }
