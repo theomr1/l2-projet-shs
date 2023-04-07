@@ -263,7 +263,7 @@ pollution_numerique = {
     recherche: 0.01*2.6,
     logiciel:0.005*12,
     streaming:0.36,
-    telephone : 0.0007
+    telephone : 0.0007,
 }
 
 
@@ -391,26 +391,50 @@ async function AfficherResultat(reponses) {
     main.innerHTML += objet_section_resultat
 
     main.innerHTML += "<h1>Equivalents</h1>"
+
     const section_equivalents_nourriture = document.createElement("section")
     const titre_section_equivalents_nourriture = document.createElement("h2")
     titre_section_equivalents_nourriture.textContent = "Nourriture"
     section_equivalents_nourriture.append(titre_section_equivalents_nourriture)
+
+    const section_equivalents_transports = document.createElement("section")
+    const titre_section_equivalents_transports = document.createElement("h2")
+    titre_section_equivalents_transports.textContent = "Transports"
+    section_equivalents_transports.append(titre_section_equivalents_transports)
+
     const ids_affiches = []
     ls_q.forEach(question => {
         if (question.apport == "nourriture") {
             question.reponse.forEach(rep => {
                 if (ids_affiches.indexOf(rep.id) == -1 && rep.id != "rien") {
                     RecupererImpactNourriture(rep.id_api).then(impact => {
-                        const paragraphe = document.createElement("p")
-                        paragraphe.textContent = Math.round(score/impact) + " kg de " +  rep.nom
-                        section_equivalents_nourriture.append(paragraphe)
+                        if (impact > 0) {
+                            const paragraphe = document.createElement("p")
+                            paragraphe.textContent = Math.round(score/impact) + " kg de " +  rep.nom
+                            section_equivalents_nourriture.append(paragraphe)
+                        }
                     }).catch(erreur => console.log(erreur))
                     ids_affiches.push(rep.id)
                 }
             })
         }
+        if (question.apport == "transport") {
+            if (question.reponse) {
+                question.reponse.forEach(rep => {
+                    if (rep.id !== "rien") {
+                        const paragraphe = document.createElement("p")
+                        let impact = pollution_transports[rep.id]
+                        if (impact > 0) {
+                            paragraphe.textContent = Math.round(score/impact) + " km en " + rep.nom
+                            section_equivalents_transports.append(paragraphe)
+                        }
+                    }
+                })
+            }
+        }
     }) 
     main.append(section_equivalents_nourriture)
+    main.append(section_equivalents_transports)
 }
 
 function TrouverReponseUtilisateur(num_question) {
