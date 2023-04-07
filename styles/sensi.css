@@ -8,6 +8,8 @@ main ul{
 }
 
 #source {
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 15px;
     display: block;
     text-align: right;
     margin-right: 1em;
