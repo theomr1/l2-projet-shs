@@ -526,7 +526,17 @@ async function AfficherResultat(reponses) {
     Object.keys(correspondances).forEach(partie => {
         const section = document.createElement("section")
         const titre_section = document.createElement("h2")
+        const article_section = document.createElement("article")
         titre_section.textContent = partie
+        titre_section.addEventListener("click", function afficherArticle() {
+            article_section.style.display = "block"
+            titre_section.addEventListener("click", function enleverArticle() {
+                article_section.style.display = "none"
+                titre_section.addEventListener("click", afficherArticle)
+                titre_section.removeEventListener("click", enleverArticle)
+            })
+            titre_section.removeEventListener("click", afficherArticle)
+        })
         section.append(titre_section)
         correspondances[partie].forEach(element => {
             const paragraphe_score = document.createElement("p")
@@ -537,8 +547,9 @@ async function AfficherResultat(reponses) {
             } else {
                 paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.nom
             }
-            section.append(paragraphe_score)
+            article_section.append(paragraphe_score)
         })
+        section.append(article_section)
         main.append(section)
     })
 }
