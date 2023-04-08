@@ -248,6 +248,28 @@ const ls_q = [
         sous_type: "heuresParJour",
         apport: "ordinateur",
     },
+    {
+        question : "Utilises-tu un smartphone ?",
+        reponse : [
+            {
+                nom:"Oui",
+                id:"oui",
+            },
+            {
+                nom:"Non",
+                id:"rien"
+            }
+        ],
+        type : "radio",
+        apport: "ordinateur"
+    },
+    {
+        question: "Combien d'heures y passes-tu par jour ?",
+        id: "reponse",
+        type: "number",
+        sous_type: "heuresParJour",
+        apport: "ordinateur",
+    },
 ];
 
 pollution_transports = {
@@ -413,9 +435,14 @@ async function AfficherResultat(reponses) {
     titre_section_equivalents_transports.textContent = "Transports"
     section_equivalents_transports.append(titre_section_equivalents_transports)
 
+    const section_equivalents_numerique = document.createElement("section")
+    const titre_section_equivalents_numerique = document.createElement("h2")
+    titre_section_equivalents_numerique.textContent = "Numérique"
+    section_equivalents_numerique.append(titre_section_equivalents_numerique)
+
     const ids_affiches = []
     ls_q.forEach(question => {
-        if (question.apport == "nourriture") {
+        if (question?.apport == "nourriture") {
             question.reponse.forEach(rep => {
                 if (ids_affiches.indexOf(rep.id) == -1 && rep.id != "rien") {
                     RecupererImpactNourriture(rep.id_api).then(impact => {
@@ -428,16 +455,30 @@ async function AfficherResultat(reponses) {
                     ids_affiches.push(rep.id)
                 }
             })
-        }
-        if (question.apport == "transport") {
+        } else if (question?.apport == "transport") {
             if (question.reponse) {
                 question.reponse.forEach(rep => {
-                    if (rep.id !== "rien") {
+                    if (rep.id !== "rien" && ids_affiches.indexOf(rep.id) == -1) {
                         const paragraphe = document.createElement("p")
                         let impact = pollution_transports[rep.id]
                         if (impact > 0) {
                             paragraphe.textContent = Math.round(score/impact) + " km en " + rep.nom
                             section_equivalents_transports.append(paragraphe)
+                            ids_affiches.push(rep.id)
+                        }
+                    }
+                })
+            }
+        } else if (question?.apport == "ordinateur") {
+            if (question.reponse) {
+                question.reponse.forEach(rep => {
+                    if (rep.id !== "rien" && ids_affiches.indexOf(rep.id) == -1) {
+                        const paragraphe = document.createElement("p")
+                        let impact = pollution_numerique[rep.id]
+                        if (impact > 0) {
+                            paragraphe.textContent = Math.round(score/impact) + " jours à " + rep.nom
+                            section_equivalents_numerique.append(paragraphe)
+                            ids_affiches.push(rep.id)
                         }
                     }
                 })
@@ -446,6 +487,7 @@ async function AfficherResultat(reponses) {
     }) 
     main.append(section_equivalents_nourriture)
     main.append(section_equivalents_transports)
+    main.append(section_equivalents_numerique)
 }
 
 function TrouverReponseUtilisateur(num_question) {
@@ -529,6 +571,9 @@ async function CalculerScore(reponses) {
     }
     if (reponses.has(10) && reponses.has(11)) {
         score += pollution_numerique["streaming"] * reponses.get(11);
+    }
+    if (reponses.has(12) && reponses.has(13)) {
+        score += pollution_numerique["telephone"] * reponses.get(13);
     }
     return score;
 }
