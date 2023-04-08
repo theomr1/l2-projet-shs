@@ -491,7 +491,7 @@ function AfficherQuestion(num_question) {
         if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || (typeof(rep) == "object" && Object.keys(rep).length > 0))) {
             reponses.set(num_question, rep);
             num_question = SkipQuestion(rep, num_question);
-            if (num_question < NB_QUESTIONS) {
+            if (num_question < ls_q.length) {
                 AfficherQuestion(num_question + 1);
             } else {
                 AfficherResultat(reponses);
@@ -672,7 +672,7 @@ async function ScoreNourriture(reponse_utilisateur, question) {
 }
 
 function SkipQuestion(rep, num_question) {
-    if ([3,5,7,10].indexOf(num_question) !== -1 && rep === "rien") {
+    if ([3,5,7,10,12].indexOf(num_question) !== -1 && rep === "rien") {
         return num_question + 1;
     }
     return num_question
@@ -697,7 +697,6 @@ function findAGB(question, reponse_utilisateur) {
 }
 
 
-const NB_QUESTIONS = ls_q.length;
 const reponses = new Map();
 document.querySelector("#bouton_demarrer").addEventListener("click", function () {
     AfficherQuestion(1);
