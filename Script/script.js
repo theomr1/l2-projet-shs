@@ -285,7 +285,7 @@ pollution_numerique = {
     mail: 0.02*33,
     recherche: 0.01*2.6,
     logiciel:0.005*12,
-    streaming:0.36,
+    streaming: 0.36,
     telephone : 0.0007,
 }
 
@@ -293,94 +293,99 @@ pollution_numerique = {
 correspondances = {
     "Nourritures": [
         {
-            nom:"Céréales",
+            nom:" kg de Céréales",
             id:"cereales",
             id_api:32022,
         },
         {
-            nom:"Tartines",
+            nom:" kg de Tartines",
             id:"tartines",
             id_api:7410,
         },
         {
-            nom:"Fruits",
+            nom:" kg de Fruits",
             id:"fruits",
             id_api:13620,
         },
         {
-            nom:"Viennoiseries",
+            nom:" kg de Viennoiseries",
             id:"viennoiseries",
             id_api:7730,
         },
         {
-            nom:"Jambon",
+            nom:" kg de Jambon",
             id:"jambon",
             id_api:28801,
         },
         {
-            nom:"Oeufs",
+            nom:" kg de Oeufs",
             id:"oeufs",
             id_api:22000,
         },
         {
-            nom:"Viandes",
+            nom:" kg de Viandes",
             id:"viandes",
             id_api:36003,
         },
         {
-            nom:"Poisson",
+            nom:" kg de Poisson",
             id:"poisson",
             id_api:26054,
         },
         {
-            nom:"Féculents",
+            nom:" kg de Féculents",
             id:"feculents",
             id_api:9810,
         },
         {
-            nom:"Légumes",
+            nom:" kg de Légumes",
             id:"legumes",
             id_api:4021,
         },
     ],
     "Transports" : [
         {
-            nom:"Voiture",
+            nom:" km en Voiture",
             id:"voiture",
             pollution: 0.2,
         },
         {
-            nom:"Train",
+            nom:" km en Train",
             id:"train",
             pollution: 0.03,
         },
         {
-            nom:"Métro/TramWay",
+            nom:" km en Métro/TramWay",
             id:"metro",
             pollution: 0.003,
         },
         {
-            nom:"Bus",
+            nom:" km en Bus",
             id:"bus",
             pollution: 0.1,
         },
     ],
     "Numériques": [
         {
-            nom:"mails",
+            nom:" mails stockés un jour",
             id:"mail",
             pollution: 0.02,
         },
         {
-            nom:"Faire des recherches",
+            nom:" recherches",
             id:"recherche",
             pollution: 0.01,
         },
         {
-            nom:"Utiliser des logiciels de traitement de texte",
+            nom:" logiciels lancés en même temps",
             id:"logiciel",
-            pollution: 0.005*12,
+            pollution: 0.005,
         },
+        {
+            nom:" heures de streaming",
+            id:"streaming",
+            pollution:0.36,
+        }
     ],
 }
 
@@ -518,22 +523,6 @@ async function AfficherResultat(reponses) {
     main.innerHTML += objet_section_resultat
 
     main.innerHTML += "<h1>Equivalents</h1>"
-
-    const section_equivalents_nourriture = document.createElement("section")
-    const titre_section_equivalents_nourriture = document.createElement("h2")
-    titre_section_equivalents_nourriture.textContent = "Nourriture"
-    section_equivalents_nourriture.append(titre_section_equivalents_nourriture)
-
-    const section_equivalents_transports = document.createElement("section")
-    const titre_section_equivalents_transports = document.createElement("h2")
-    titre_section_equivalents_transports.textContent = "Transports"
-    section_equivalents_transports.append(titre_section_equivalents_transports)
-
-    const section_equivalents_numerique = document.createElement("section")
-    const titre_section_equivalents_numerique = document.createElement("h2")
-    titre_section_equivalents_numerique.textContent = "Numérique"
-    section_equivalents_numerique.append(titre_section_equivalents_numerique)
-
     Object.keys(correspondances).forEach(partie => {
         const section = document.createElement("section")
         const titre_section = document.createElement("h2")
