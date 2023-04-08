@@ -290,6 +290,100 @@ pollution_numerique = {
 }
 
 
+correspondances = {
+    "Nourritures": [
+        {
+            nom:"Céréales",
+            id:"cereales",
+            id_api:32022,
+        },
+        {
+            nom:"Tartines",
+            id:"tartines",
+            id_api:7410,
+        },
+        {
+            nom:"Fruits",
+            id:"fruits",
+            id_api:13620,
+        },
+        {
+            nom:"Viennoiseries",
+            id:"viennoiseries",
+            id_api:7730,
+        },
+        {
+            nom:"Jambon",
+            id:"jambon",
+            id_api:28801,
+        },
+        {
+            nom:"Oeufs",
+            id:"oeufs",
+            id_api:22000,
+        },
+        {
+            nom:"Viandes",
+            id:"viandes",
+            id_api:36003,
+        },
+        {
+            nom:"Poisson",
+            id:"poisson",
+            id_api:26054,
+        },
+        {
+            nom:"Féculents",
+            id:"feculents",
+            id_api:9810,
+        },
+        {
+            nom:"Légumes",
+            id:"legumes",
+            id_api:4021,
+        },
+    ],
+    "Transports" : [
+        {
+            nom:"Voiture",
+            id:"voiture",
+            pollution: 0.2,
+        },
+        {
+            nom:"Train",
+            id:"train",
+            pollution: 0.03,
+        },
+        {
+            nom:"Métro/TramWay",
+            id:"metro",
+            pollution: 0.003,
+        },
+        {
+            nom:"Bus",
+            id:"bus",
+            pollution: 0.1,
+        },
+    ],
+    "Numériques": [
+        {
+            nom:"mails",
+            id:"mail",
+            pollution: 0.02,
+        },
+        {
+            nom:"Faire des recherches",
+            id:"recherche",
+            pollution: 0.01,
+        },
+        {
+            nom:"Utiliser des logiciels de traitement de texte",
+            id:"logiciel",
+            pollution: 0.005*12,
+        },
+    ],
+}
+
 function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
     
@@ -440,54 +534,24 @@ async function AfficherResultat(reponses) {
     titre_section_equivalents_numerique.textContent = "Numérique"
     section_equivalents_numerique.append(titre_section_equivalents_numerique)
 
-    const ids_affiches = []
-    ls_q.forEach(question => {
-        if (question?.apport == "nourriture") {
-            question.reponse.forEach(rep => {
-                if (ids_affiches.indexOf(rep.id) == -1 && rep.id != "rien") {
-                    RecupererImpactNourriture(rep.id_api).then(impact => {
-                        if (impact > 0) {
-                            const paragraphe = document.createElement("p")
-                            paragraphe.textContent = Math.round(score/impact) + " kg de " +  rep.nom
-                            section_equivalents_nourriture.append(paragraphe)
-                        }
-                    }).catch(erreur => console.log(erreur))
-                    ids_affiches.push(rep.id)
-                }
-            })
-        } else if (question?.apport == "transport") {
-            if (question.reponse) {
-                question.reponse.forEach(rep => {
-                    if (rep.id !== "rien" && ids_affiches.indexOf(rep.id) == -1) {
-                        const paragraphe = document.createElement("p")
-                        let impact = pollution_transports[rep.id]
-                        if (impact > 0) {
-                            paragraphe.textContent = Math.round(score/impact) + " km en " + rep.nom
-                            section_equivalents_transports.append(paragraphe)
-                            ids_affiches.push(rep.id)
-                        }
-                    }
-                })
+    Object.keys(correspondances).forEach(partie => {
+        const section = document.createElement("section")
+        const titre_section = document.createElement("h2")
+        titre_section.textContent = partie
+        section.append(titre_section)
+        correspondances[partie].forEach(element => {
+            const paragraphe_score = document.createElement("p")
+            if (element?.id_api) {
+                RecupererImpactNourriture(element.id_api).then(impact => {
+                    paragraphe_score.textContent = Math.round(score/impact) + " " + element.nom
+                }).catch(erreur => console.log(erreur))
+            } else {
+                paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.nom
             }
-        } else if (question?.apport == "ordinateur") {
-            if (question.reponse) {
-                question.reponse.forEach(rep => {
-                    if (rep.id !== "rien" && ids_affiches.indexOf(rep.id) == -1) {
-                        const paragraphe = document.createElement("p")
-                        let impact = pollution_numerique[rep.id]
-                        if (impact > 0) {
-                            paragraphe.textContent = Math.round(score/impact) + " jours à " + rep.nom
-                            section_equivalents_numerique.append(paragraphe)
-                            ids_affiches.push(rep.id)
-                        }
-                    }
-                })
-            }
-        }
-    }) 
-    main.append(section_equivalents_nourriture)
-    main.append(section_equivalents_transports)
-    main.append(section_equivalents_numerique)
+            section.append(paragraphe_score)
+        })
+        main.append(section)
+    })
 }
 
 function TrouverReponseUtilisateur(num_question) {
