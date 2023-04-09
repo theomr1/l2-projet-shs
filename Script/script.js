@@ -395,7 +395,7 @@ function IntegrerQuestion(dico){
     if (dico["type"]==="checkbox"){
         res+="<ul id=checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+">"+ dico["reponse"][i]["nom"]+"</label></li>";
+            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+ dico["reponse"][i]["nom"]+"</p></label></li>";
         }
         res+="</ul>"
     } else if (dico["type"]==="number") {
@@ -403,13 +403,13 @@ function IntegrerQuestion(dico){
     } else if (dico["type"] === "radio") {
         res+="<ul id=radio>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=radio name=rep id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+">"+dico["reponse"][i]["nom"]+"</label></li>";
+            res+="<li><input type=radio name=rep id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label></li>";
         }
         res+="</ul>"
     }else if (dico["type"]==="nombre-checkbox"){
         res += "<ul id=nombre-checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+">"+dico["reponse"][i]["nom"]+"</label><input type=number id=reponse value=1></input></br></li>";
+            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label><input type=number id=reponse value=1></input></br></li>";
         }
         res += "</ul>"
     }

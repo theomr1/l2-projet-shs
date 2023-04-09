@@ -57,8 +57,16 @@ ul label {
     display: block;
     margin: auto;
     text-align: center;
-    padding-top: 1em;
-    padding-bottom: 1em;
+    padding-top: 1.5em;
+    padding-bottom: 1.5em;
+}
+
+main#text ul label p {
+    position: absolute;
+    display: block;
+    top: 1em;
+    width: 100%;
+    margin: auto;
 }
 
 section[id=res] {
