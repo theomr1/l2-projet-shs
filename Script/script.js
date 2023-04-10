@@ -315,54 +315,64 @@ pollution_numerique = {
 correspondances = {
     "Nourritures": [
         {
-            nom:" kg de Céréales",
+            nom:" bols de Céréales",
             id:"cereales",
             id_api:32022,
+            quantite: 0.04, // en kilogrammes
         },
         {
-            nom:" kg de Tartines",
+            nom:" tartines",
             id:"tartines",
             id_api:7410,
+            quantite: 0.03, // en kilogrammes
         },
         {
-            nom:" kg de Fruits",
+            nom:" fruits",
             id:"fruits",
             id_api:13620,
+            quantite: 0.1, // en kilogrammes
         },
         {
-            nom:" kg de Viennoiseries",
+            nom:" viennoiseries",
             id:"viennoiseries",
             id_api:7730,
+            quantite: 0.06, // en kilogrammes
         },
         {
-            nom:" kg de Jambon",
+            nom:" tranches de jambon",
             id:"jambon",
             id_api:28801,
+            quantite: 0.05, // en kilogrammes
         },
         {
-            nom:" kg de Oeufs",
+            nom:" oeufs",
             id:"oeufs",
             id_api:22000,
+            quantite: 0.05, // en kilogrammes
         },
         {
             nom:" kg de Viandes",
             id:"viandes",
             id_api:36003,
+            quantite: 1, // en kilogrammes
         },
         {
             nom:" kg de Poisson",
             id:"poisson",
             id_api:26054,
+            quantite: 1, // en kilogrammes
         },
         {
             nom:" kg de Féculents",
             id:"feculents",
             id_api:9810,
+            quantite: 1, // en kilogrammes
         },
         {
             nom:" kg de Légumes",
             id:"legumes",
             id_api:4021,
+            quantite: 1, // en kilogrammes
         },
     ],
     "Transports" : [
@@ -554,7 +564,7 @@ async function AfficherResultat(reponses) {
             const paragraphe_score = document.createElement("p")
             if (element?.id_api) {
                 RecupererImpactNourriture(element.id_api).then(impact => {
-                    paragraphe_score.textContent = Math.round(score/impact) + " " + element.nom
+                    paragraphe_score.textContent = Math.round(score/(impact*element.quantite)) + " " + element.nom
                 }).catch(erreur => console.log(erreur))
             } else {
                 paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.nom
