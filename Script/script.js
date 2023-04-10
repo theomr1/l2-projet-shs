@@ -3,40 +3,47 @@ const ls_q = [
         question: "Que manges-tu au petit déjeuner ?",
         reponse: [
             {
-                nom:"Céréales",
-                id:"cereales",
-                id_api:32022,
+                nom: "Céréales",
+                id: "cereales",
+                id_api: 32022,
+                quantite: 0.04, // en kilogrammes
             },
             {
-                nom:"Tartines",
-                id:"tartines",
-                id_api:7410,
+                nom: "Tartines",
+                id: "tartines",
+                id_api: 7410,
+                quantite: 0.03, // en kilogrammes
             },
             {
-                nom:"Fruits",
-                id:"fruits",
-                id_api:13620,
+                nom: "Fruits",
+                id: "fruits",
+                id_api: 13620,
+                quantite: 0.1, // en kilogrammes
             },
             {
-                nom:"Viennoiseries",
-                id:"viennoiseries",
-                id_api:7730,
+                nom: "Viennoiseries",
+                id: "viennoiseries",
+                id_api: 7730,
+                quantite: 0.06, // en kilogrammes
             },
             {
-                nom:"Jambon",
-                id:"jambon",
-                id_api:28801,
+                nom: "Jambon",
+                id: "jambon",
+                id_api: 28801,
+                quantite: 0.05, // en kilogrammes
             },
             {
-                nom:"Oeufs",
-                id:"oeufs",
-                id_api:22000,
+                nom: "Oeufs",
+                id: "oeufs",
+                id_api: 22000,
+                quantite: 0.05, // en kilogrammes
             },
             {
-                nom:"Rien",
-                id:"rien",
-                id_api:-1,//code AGB
-            },
+                nom: "Rien",
+                id: "rien",
+                id_api: -1, // code AGB
+                quantite: 0, // en kilogrammes
+            }
         ],
         type : "checkbox",
         apport : "nourriture",
@@ -48,31 +55,37 @@ const ls_q = [
                 nom:"Jus de fruits",
                 id:"jus",
                 id_api:2011,
+                quantite: 0.22,
             },
             {
                 nom:"Café",
                 id:"cafe",
                 id_api:18071,
+                quantite : 0.003,
             },
             {
                 nom:"Thé",
                 id:"the",
                 id_api:18020,
+                quantite: 0.003,
             },
             {
                 nom:"Chocolat Chaud",
                 id:"chocolat",
                 id_api:18101,
+                quantite:0.2, //en kg
             },
             {
                 nom:"Eau",
                 id:"eau",
                 id_api:76080,
+                quantite: 0.33,
             },
             {
                 nom:"Je ne bois pas",
                 id:"rien",
                 id_api:-1,
+                quantite: 0,
             },
         ],
         type : "checkbox",
@@ -174,26 +187,31 @@ const ls_q = [
                 nom:"Café",
                 id:"cafe",
                 id_api:18163,
+                quantite: 0.003,
             },
             {
                 nom:"Thé",
                 id:"the",
                 id_api:18020,
+                quantite: 0.003,
             },
             {
                 nom:"Chocolat chaud",
                 id:"chocolat",
                 id_api:18104,
+                quantite: 0.005,
             },
             {
                 nom:"Snacks",
                 id:"snacks",
                 id_api:31000,
+                quantite: 0.05,
             },
             {
                 nom:"Bonbons",
                 id:"bonbons",
                 id_api:31003,
+                quantite : 0.05,
             }
         ],
         type: "nombre-checkbox",
@@ -206,21 +224,25 @@ const ls_q = [
                 nom:"Viandes",
                 id:"viandes",
                 id_api:36003,
+                quantite: 0.15,
             },
             {
                 nom:"Poisson",
                 id:"poisson",
                 id_api:26054,
+                quantite : 0.1,
             },
             {
                 nom:"Féculents",
                 id:"feculents",
                 id_api:9810,
+                quantite : 0.2,
             },
             {
                 nom:"Légumes",
                 id:"legumes",
                 id_api:4021,
+                quantite : 0.2,
             }
         ],
         type: "checkbox",
@@ -653,19 +675,22 @@ async function ScoreNourriture(reponse_utilisateur, question) {
     question = ls_q[question - 1]
     if (typeof(reponse_utilisateur) === "string") {
         const id_agb = findAGB(question, reponse_utilisateur);
-        let impact = await RecupererImpactNourriture(id_agb);
-        score += impact;
+        const quantite = findQuantity(question, reponse_utilisateur);
+        const impact = await RecupererImpactNourriture(id_agb);
+        score += impact * quantite * NB_JOURS_PAR_SEMAINES;
     } else if (Array.isArray(reponse_utilisateur)) {
         for (const rep of reponse_utilisateur) {
             const id_agb = findAGB(question, rep);
-            let impact = await RecupererImpactNourriture(id_agb);
-            score += impact;
+            const quantite = findQuantity(question, rep);
+            const impact = await RecupererImpactNourriture(id_agb);
+            score += impact * quantite * NB_JOURS_PAR_SEMAINES;
         }
     } else if (typeof(reponse_utilisateur) === "object") {
         for (const rep of Object.keys(reponse_utilisateur)) {
             const id_agb = findAGB(question, rep);
-            let impact = await RecupererImpactNourriture(id_agb);
-            score += impact * reponse_utilisateur[rep];
+            const quantite = findQuantity(question, rep);
+            const impact = await RecupererImpactNourriture(id_agb);
+            score += impact * reponse_utilisateur[rep] * quantite * NB_JOURS_PAR_SEMAINES;
         }
     }
     return score
@@ -696,7 +721,12 @@ function findAGB(question, reponse_utilisateur) {
     return question["reponse"][indice].id_api
 }
 
+function findQuantity(question, reponse_utilisateur) {
+    indice = checkId(question, reponse_utilisateur)
+    return question["reponse"][indice].quantite
+}
 
+const NB_JOURS_PAR_SEMAINES = 5;
 const reponses = new Map();
 document.querySelector("#bouton_demarrer").addEventListener("click", function () {
     AfficherQuestion(1);
