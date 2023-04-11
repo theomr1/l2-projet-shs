@@ -631,34 +631,34 @@ async function CalculerScore(reponses) {
     console.log(reponses);
     let score = 0;
     if (reponses.has(1)) {
-        score += await ScoreNourriture(reponses.get(1), 1)
+        score += await ScoreNourriture(reponses.get(1), 1) * NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(2)) {
-        score += await ScoreNourriture(reponses.get(2), 2)
+        score += await ScoreNourriture(reponses.get(2), 2)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(3) && reponses.has(4)) {
-        score += pollution_transports[reponses.get(3)] * reponses.get(4);
+        score += pollution_transports[reponses.get(3)] * reponses.get(4) * NB_JOURS_PAR_SEMAINES;
      }
     if (reponses.has(6)) {
         if (typeof(reponses.get(6))==="string"){
-            score += pollution_numerique[reponses.get(6)];
+            score += pollution_numerique[reponses.get(6)] * NB_JOURS_PAR_SEMAINES;
         }else{
             for (const elt of reponses.get(6)) {
-                score += pollution_numerique[elt];
+                score += pollution_numerique[elt] * NB_JOURS_PAR_SEMAINES;
             }   // reponses.get(6).forEach(elt => score += pollution_numerique[elt])
         }
     }
     if (reponses.has(8)) {
-        score += await ScoreNourriture(reponses.get(8), 8)
+        score += await ScoreNourriture(reponses.get(8), 8)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(9)) {
-        score += await ScoreNourriture(reponses.get(9), 9)
+        score += await ScoreNourriture(reponses.get(9), 9)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(10) && reponses.has(11)) {
-        score += pollution_numerique["streaming"] * reponses.get(11);
+        score += pollution_numerique["streaming"] * reponses.get(11) * NB_JOURS_PAR_SEMAINES;
     }
     if (reponses.has(12) && reponses.has(13)) {
-        score += pollution_numerique["telephone"] * reponses.get(13);
+        score += pollution_numerique["telephone"] * reponses.get(13) * NB_JOURS_PAR_SEMAINES;
     }
     return score;
 }
@@ -687,20 +687,20 @@ async function ScoreNourriture(reponse_utilisateur, question) {
         const id_agb = findAGB(question, reponse_utilisateur);
         const quantite = findQuantity(question, reponse_utilisateur);
         const impact = await RecupererImpactNourriture(id_agb);
-        score += impact * quantite * NB_JOURS_PAR_SEMAINES;
+        score += impact * quantite;
     } else if (Array.isArray(reponse_utilisateur)) {
         for (const rep of reponse_utilisateur) {
             const id_agb = findAGB(question, rep);
             const quantite = findQuantity(question, rep);
             const impact = await RecupererImpactNourriture(id_agb);
-            score += impact * quantite * NB_JOURS_PAR_SEMAINES;
+            score += impact * quantite;
         }
     } else if (typeof(reponse_utilisateur) === "object") {
         for (const rep of Object.keys(reponse_utilisateur)) {
             const id_agb = findAGB(question, rep);
             const quantite = findQuantity(question, rep);
             const impact = await RecupererImpactNourriture(id_agb);
-            score += impact * reponse_utilisateur[rep] * quantite * NB_JOURS_PAR_SEMAINES;
+            score += impact * reponse_utilisateur[rep] * quantite;
         }
     }
     return score
