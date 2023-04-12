@@ -5,36 +5,42 @@ const ls_q = [
             {
                 nom: "Céréales",
                 id: "cereales",
+                intitule:"bols de céréales",
                 id_api: 32022,
                 quantite: 0.04, // en kilogrammes
             },
             {
                 nom: "Tartines",
                 id: "tartines",
+                intitule:"tartines",
                 id_api: 7410,
                 quantite: 0.03, // en kilogrammes
             },
             {
                 nom: "Fruits",
                 id: "fruits",
+                intitule:"fruit",
                 id_api: 13620,
                 quantite: 0.1, // en kilogrammes
             },
             {
                 nom: "Viennoiseries",
                 id: "viennoiseries",
+                intitule:"viennoiseries",
                 id_api: 7730,
                 quantite: 0.06, // en kilogrammes
             },
             {
                 nom: "Jambon",
                 id: "jambon",
+                intitule: "tranches de Jambon",
                 id_api: 28801,
                 quantite: 0.05, // en kilogrammes
             },
             {
                 nom: "Oeufs",
                 id: "oeufs",
+                intitule: "oeufs",
                 id_api: 22000,
                 quantite: 0.05, // en kilogrammes
             },
@@ -97,30 +103,41 @@ const ls_q = [
             {
                 nom:"Voiture",
                 id:"voiture",
+                intitule: "km en Voiture",
+                pollution: 0.2,
             },
             {
                 nom:"Train",
                 id:"train",
+                intitule: "km en Train",
+                pollution: 0.03,
             },
             {
                 nom:"Métro/TramWay",
                 id:"metro",
+                intitule: "km en Métro/Tramway",
+                pollution:  0.003,
             },
             {
                 nom:"Bus",
                 id:"bus",
+                intitule: "km en Bus",
+                pollution: 0.1,
             },
             {
                 nom:"Velo",
                 id:"velo",
+                pollution: 0,
             },
             {
                 nom:"A pieds",
                 id:"pieds",
+                pollution: 0,
             },
             {
                 nom:"Je ne viens pas à la fac",
                 id:"rien",
+                pollution: 0,
             }
         ],
         type : "radio",
@@ -153,14 +170,20 @@ const ls_q = [
             {
                 nom:"Envoyer des mails",
                 id:"mail",
+                intitule: "jours de mailing",
+                pollution: 0.02*33,
             },
             {
                 nom:"Faire des recherches",
-                id:"recherche"
+                id:"recherche",
+                intitule: "jours de recherches",
+                pollution: 0.01*2.6,
             },
             {
                 nom:"Utiliser des logiciels de traitement de texte",
                 id:"logiciel",
+                intitule: "jours d'utilisation de logiciel",
+                pollution:0.005*12,
             },
         ],
         type: "checkbox",
@@ -269,6 +292,8 @@ const ls_q = [
         type: "number",
         sous_type: "heuresParJour",
         apport: "ordinateur",
+        intitule: "heures de Streaming",
+        pollution: 0.36,
     },
     {
         question : "Utilises-tu un smartphone ?",
@@ -287,141 +312,37 @@ const ls_q = [
     },
     {
         question: "Combien d'heures y passes-tu par jour ?",
-        id: "reponse",
+        id: "telephone",
         type: "number",
         sous_type: "heuresParJour",
         apport: "ordinateur",
+        pollution: 0.0007,
     },
 ];
-
-pollution_transports = {
-    voiture:0.2,
-    train :0.03,
-    metro : 0.003,
-    bus :0.1,
-    velo :0,
-    pieds :0 
-}
-
-pollution_numerique = {
-    mail: 0.02*33,
-    recherche: 0.01*2.6,
-    logiciel:0.005*12,
-    streaming: 0.36,
-    telephone : 0.0007,
-}
-
-
+ 
 correspondances = {
     "Nourritures": [
-        {
-            nom:"bols de Céréales",
-            id:"cereales",
-            id_api:32022,
-            quantite: 0.04, // en kilogrammes
-        },
-        {
-            nom:"tartines",
-            id:"tartines",
-            id_api:7410,
-            quantite: 0.03, // en kilogrammes
-        },
-        {
-            nom:"fruits",
-            id:"fruits",
-            id_api:13620,
-            quantite: 0.1, // en kilogrammes
-        },
-        {
-            nom:"viennoiseries",
-            id:"viennoiseries",
-            id_api:7730,
-            quantite: 0.06, // en kilogrammes
-        },
-        {
-            nom:"tranches de jambon",
-            id:"jambon",
-            id_api:28801,
-            quantite: 0.05, // en kilogrammes
-        },
-        {
-            nom:"oeufs",
-            id:"oeufs",
-            id_api:22000,
-            quantite: 0.05, // en kilogrammes
-        },
-        {
-            nom:"kg de Viandes",
-            id:"viandes",
-            id_api:36003,
-            quantite: 1, // en kilogrammes
-        },
-        {
-            nom:"kg de Poisson",
-            id:"poisson",
-            id_api:26054,
-            quantite: 1, // en kilogrammes
-        },
-        {
-            nom:"kg de Féculents",
-            id:"feculents",
-            id_api:9810,
-            quantite: 1, // en kilogrammes
-        },
-        {
-            nom:"kg de Légumes",
-            id:"legumes",
-            id_api:4021,
-            quantite: 1, // en kilogrammes
-        },
+        ls_q[0].reponse[0],
+        ls_q[0].reponse[1],
+        ls_q[0].reponse[2],
+        ls_q[0].reponse[3],
+        ls_q[0].reponse[4],
+        ls_q[0].reponse[5],
     ],
     "Transports" : [
-        {
-            nom:"km en Voiture",
-            id:"voiture",
-            pollution: 0.2,
-        },
-        {
-            nom:"km en Train",
-            id:"train",
-            pollution: 0.03,
-        },
-        {
-            nom:"km en Métro/TramWay",
-            id:"metro",
-            pollution: 0.003,
-        },
-        {
-            nom:"km en Bus",
-            id:"bus",
-            pollution: 0.1,
-        },
+        ls_q[2].reponse[0],
+        ls_q[2].reponse[1],
+        ls_q[2].reponse[2],
+        ls_q[2].reponse[3],
     ],
     "Numériques": [
-        {
-            nom:"mails stockés un jour",
-            id:"mail",
-            pollution: 0.02,
-        },
-        {
-            nom:"recherches",
-            id:"recherche",
-            pollution: 0.01,
-        },
-        {
-            nom:"logiciels lancés en même temps",
-            id:"logiciel",
-            pollution: 0.005,
-        },
-        {
-            nom:"heures de streaming",
-            id:"streaming",
-            pollution:0.36,
-        }
+        ls_q[5].reponse[0],
+        ls_q[5].reponse[1],
+        ls_q[5].reponse[2],
     ],
     "ECOLO LES LOULOUS":[
         {
-            nom:"nombre de m² de foret brulée",
+            intitule:"nombre de m² de forêt brûlée",
             id:"parcelle",
             pollution:0.000301,
         }       
@@ -579,10 +500,10 @@ async function AfficherResultat(reponses) {
             const paragraphe_score = document.createElement("p")
             if (element?.id_api) {
                 RecupererImpactNourriture(element.id_api).then(impact => {
-                    paragraphe_score.textContent = Math.round(score/(impact*element.quantite)) + " " + element.nom
+                    paragraphe_score.textContent = Math.round(score/(impact*element.quantite)) + " " + element.intitule
                 }).catch(erreur => console.log(erreur))
             } else {
-                paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.nom
+                paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.intitule
             }
             article_section.append(paragraphe_score)
         })
@@ -653,14 +574,20 @@ async function CalculerScore(reponses) {
         score += await ScoreNourriture(reponses.get(2), 2)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(4)) {
-        score += pollution_transports[reponses.get(3)] * reponses.get(4) * NB_JOURS_PAR_SEMAINES;
-     }
+        const indice = checkId(ls_q[2], reponses.get(2+1))
+        const pollution = ls_q[2].reponse[indice].pollution * reponses.get(4) * NB_JOURS_PAR_SEMAINES;
+        score += pollution
+    }
     if (reponses.has(6)) {
         if (typeof(reponses.get(6))==="string"){
-            score += pollution_numerique[reponses.get(6)] * NB_JOURS_PAR_SEMAINES;
+            const indice = checkId(ls_q[5], reponses.get(6))
+            const pollution = ls_q[5].reponse[indice].pollution * NB_JOURS_PAR_SEMAINES;
+            score += pollution
         }else{
             for (const elt of reponses.get(6)) {
-                score += pollution_numerique[elt] * NB_JOURS_PAR_SEMAINES;
+                const indice = checkId(ls_q[5], elt)
+                const pollution = ls_q[5].reponse[indice].pollution * NB_JOURS_PAR_SEMAINES;
+                score += pollution
             }
         }
     }
@@ -671,10 +598,12 @@ async function CalculerScore(reponses) {
         score += await ScoreNourriture(reponses.get(9), 9)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(11)) {
-        score += pollution_numerique["streaming"] * reponses.get(11) * NB_JOURS_PAR_SEMAINES;
+        const pollution = ls_q[10].pollution * reponses.get(11) * NB_JOURS_PAR_SEMAINES;
+        score += pollution
     }
     if (reponses.has(13)) {
-        score += pollution_numerique["telephone"] * reponses.get(13) * NB_JOURS_PAR_SEMAINES;
+        const pollution = ls_q[12].pollution * reponses.get(13) * NB_JOURS_PAR_SEMAINES;
+        score += pollution
     }
     return score;
 }
