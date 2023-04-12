@@ -342,9 +342,9 @@ correspondances = {
     ],
     "ECOLO LES LOULOUS":[
         {
-            intitule:"nombre de m² de forêt brûlée",
+            intitule:"nombre de m² de foret brulée",
             id:"parcelle",
-            pollution:0.000301,
+            pollution:0.0301,
         }       
     ]
 }
