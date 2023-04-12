@@ -122,7 +122,7 @@ const ls_q = [
                 nom:"Je ne viens pas à la fac",
                 id:"rien",
             }
-    ],
+        ],
         type : "radio",
         apport : "transport",
     },
@@ -427,7 +427,7 @@ function IntegrerQuestion(dico){
     if (dico["type"]==="checkbox"){
         res+="<ul id=checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+ dico["reponse"][i]["nom"]+"</p></label></li>";
+            res+="<li><input type=checkbox"+" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+ dico["reponse"][i]["nom"]+"</p></label></li>";
         }
         res+="</ul>"
     } else if (dico["type"]==="number") {
@@ -435,13 +435,13 @@ function IntegrerQuestion(dico){
     } else if (dico["type"] === "radio") {
         res+="<ul id=radio>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=radio name=rep id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label></li>";
+            res+="<li><input type=radio id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label></li>";
         }
         res+="</ul>"
     }else if (dico["type"]==="nombre-checkbox"){
         res += "<ul id=nombre-checkbox>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=checkbox name=" + dico["reponse"][i]["id"] +" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label><input type=number id=reponse value=1></input></br></li>";
+            res+="<li><input type=checkbox "+" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label><input type=number id=reponse value=1></input></br></li>";
         }
         res += "</ul>"
     }
@@ -595,7 +595,7 @@ function TrouverReponseUtilisateur(num_question) {
         } else {
             const rep = new Array();
             for (const checkbox of reponse_utilisateur) {
-                rep.push(checkbox.name)
+                rep.push(checkbox.id)
             }
             if (rep.length === 1) {
                 return rep[0];
@@ -624,7 +624,7 @@ function TrouverReponseUtilisateur(num_question) {
         const reponse_utilisateur={}
         for (uneLi of ls_li){
             if (uneLi.querySelector("input[type=checkbox]:checked")!==null){
-                const clef = uneLi.querySelector("input[type=checkbox]:checked").name;
+                const clef = uneLi.querySelector("input[type=checkbox]:checked").id;
                 const val = uneLi.querySelector("input[type=number]").value;
                 reponse_utilisateur[clef]=parseInt(val);
             }
@@ -647,7 +647,7 @@ async function CalculerScore(reponses) {
     if (reponses.has(2)) {
         score += await ScoreNourriture(reponses.get(2), 2)* NB_JOURS_PAR_SEMAINES
     }
-    if (reponses.has(3) && reponses.has(4)) {
+    if (reponses.has(4)) {
         score += pollution_transports[reponses.get(3)] * reponses.get(4) * NB_JOURS_PAR_SEMAINES;
      }
     if (reponses.has(6)) {
@@ -656,7 +656,7 @@ async function CalculerScore(reponses) {
         }else{
             for (const elt of reponses.get(6)) {
                 score += pollution_numerique[elt] * NB_JOURS_PAR_SEMAINES;
-            }   // reponses.get(6).forEach(elt => score += pollution_numerique[elt])
+            }
         }
     }
     if (reponses.has(8)) {
@@ -665,10 +665,10 @@ async function CalculerScore(reponses) {
     if (reponses.has(9)) {
         score += await ScoreNourriture(reponses.get(9), 9)* NB_JOURS_PAR_SEMAINES
     }
-    if (reponses.has(10) && reponses.has(11)) {
+    if (reponses.has(11)) {
         score += pollution_numerique["streaming"] * reponses.get(11) * NB_JOURS_PAR_SEMAINES;
     }
-    if (reponses.has(12) && reponses.has(13)) {
+    if (reponses.has(13)) {
         score += pollution_numerique["telephone"] * reponses.get(13) * NB_JOURS_PAR_SEMAINES;
     }
     return score;
