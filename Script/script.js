@@ -315,61 +315,61 @@ pollution_numerique = {
 correspondances = {
     "Nourritures": [
         {
-            nom:" bols de Céréales",
+            nom:"bols de Céréales",
             id:"cereales",
             id_api:32022,
             quantite: 0.04, // en kilogrammes
         },
         {
-            nom:" tartines",
+            nom:"tartines",
             id:"tartines",
             id_api:7410,
             quantite: 0.03, // en kilogrammes
         },
         {
-            nom:" fruits",
+            nom:"fruits",
             id:"fruits",
             id_api:13620,
             quantite: 0.1, // en kilogrammes
         },
         {
-            nom:" viennoiseries",
+            nom:"viennoiseries",
             id:"viennoiseries",
             id_api:7730,
             quantite: 0.06, // en kilogrammes
         },
         {
-            nom:" tranches de jambon",
+            nom:"tranches de jambon",
             id:"jambon",
             id_api:28801,
             quantite: 0.05, // en kilogrammes
         },
         {
-            nom:" oeufs",
+            nom:"oeufs",
             id:"oeufs",
             id_api:22000,
             quantite: 0.05, // en kilogrammes
         },
         {
-            nom:" kg de Viandes",
+            nom:"kg de Viandes",
             id:"viandes",
             id_api:36003,
             quantite: 1, // en kilogrammes
         },
         {
-            nom:" kg de Poisson",
+            nom:"kg de Poisson",
             id:"poisson",
             id_api:26054,
             quantite: 1, // en kilogrammes
         },
         {
-            nom:" kg de Féculents",
+            nom:"kg de Féculents",
             id:"feculents",
             id_api:9810,
             quantite: 1, // en kilogrammes
         },
         {
-            nom:" kg de Légumes",
+            nom:"kg de Légumes",
             id:"legumes",
             id_api:4021,
             quantite: 1, // en kilogrammes
@@ -377,48 +377,55 @@ correspondances = {
     ],
     "Transports" : [
         {
-            nom:" km en Voiture",
+            nom:"km en Voiture",
             id:"voiture",
             pollution: 0.2,
         },
         {
-            nom:" km en Train",
+            nom:"km en Train",
             id:"train",
             pollution: 0.03,
         },
         {
-            nom:" km en Métro/TramWay",
+            nom:"km en Métro/TramWay",
             id:"metro",
             pollution: 0.003,
         },
         {
-            nom:" km en Bus",
+            nom:"km en Bus",
             id:"bus",
             pollution: 0.1,
         },
     ],
     "Numériques": [
         {
-            nom:" mails stockés un jour",
+            nom:"mails stockés un jour",
             id:"mail",
             pollution: 0.02,
         },
         {
-            nom:" recherches",
+            nom:"recherches",
             id:"recherche",
             pollution: 0.01,
         },
         {
-            nom:" logiciels lancés en même temps",
+            nom:"logiciels lancés en même temps",
             id:"logiciel",
             pollution: 0.005,
         },
         {
-            nom:" heures de streaming",
+            nom:"heures de streaming",
             id:"streaming",
             pollution:0.36,
         }
     ],
+    "ECOLO LES LOULOUS":[
+        {
+            nom:"nombre de m² de foret brulée",
+            id:"parcelle",
+            pollution:0.000301,
+        }       
+    ]
 }
 
 function IntegrerQuestion(dico){
@@ -435,7 +442,7 @@ function IntegrerQuestion(dico){
     } else if (dico["type"] === "radio") {
         res+="<ul id=radio>"
         for (const i in dico["reponse"]){
-            res+="<li><input type=radio id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label></li>";
+            res+="<li><input type=radio name=rep id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label></li>";
         }
         res+="</ul>"
     }else if (dico["type"]==="nombre-checkbox"){
@@ -450,8 +457,6 @@ function IntegrerQuestion(dico){
     res += bouton_validation;
     return res
 }
-
-
 
 function AfficherQuestion(num_question) {
     const question = ls_q[num_question-1];
