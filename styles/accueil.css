@@ -93,3 +93,7 @@ main[id=text] section[id=res] p[id=score] strong {
     text-shadow: #1e4643;
     text-decoration: underline;
 }
+
+article {
+    display: none;
+}
