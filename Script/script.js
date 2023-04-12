@@ -3,40 +3,47 @@ const ls_q = [
         question: "Que manges-tu au petit déjeuner ?",
         reponse: [
             {
-                nom:"Céréales",
-                id:"cereales",
-                id_api:32022,
+                nom: "Céréales",
+                id: "cereales",
+                id_api: 32022,
+                quantite: 0.04, // en kilogrammes
             },
             {
-                nom:"Tartines",
-                id:"tartines",
-                id_api:7410,
+                nom: "Tartines",
+                id: "tartines",
+                id_api: 7410,
+                quantite: 0.03, // en kilogrammes
             },
             {
-                nom:"Fruits",
-                id:"fruits",
-                id_api:13620,
+                nom: "Fruits",
+                id: "fruits",
+                id_api: 13620,
+                quantite: 0.1, // en kilogrammes
             },
             {
-                nom:"Viennoiseries",
-                id:"viennoiseries",
-                id_api:7730,
+                nom: "Viennoiseries",
+                id: "viennoiseries",
+                id_api: 7730,
+                quantite: 0.06, // en kilogrammes
             },
             {
-                nom:"Jambon",
-                id:"jambon",
-                id_api:28801,
+                nom: "Jambon",
+                id: "jambon",
+                id_api: 28801,
+                quantite: 0.05, // en kilogrammes
             },
             {
-                nom:"Oeufs",
-                id:"oeufs",
-                id_api:22000,
+                nom: "Oeufs",
+                id: "oeufs",
+                id_api: 22000,
+                quantite: 0.05, // en kilogrammes
             },
             {
-                nom:"Rien",
-                id:"rien",
-                id_api:-1,//code AGB
-            },
+                nom: "Rien",
+                id: "rien",
+                id_api: -1, // code AGB
+                quantite: 0, // en kilogrammes
+            }
         ],
         type : "checkbox",
         apport : "nourriture",
@@ -48,31 +55,37 @@ const ls_q = [
                 nom:"Jus de fruits",
                 id:"jus",
                 id_api:2011,
+                quantite: 0.22,
             },
             {
                 nom:"Café",
                 id:"cafe",
                 id_api:18071,
+                quantite : 0.003,
             },
             {
                 nom:"Thé",
                 id:"the",
                 id_api:18020,
+                quantite: 0.003,
             },
             {
                 nom:"Chocolat Chaud",
                 id:"chocolat",
                 id_api:18101,
+                quantite:0.2, //en kg
             },
             {
                 nom:"Eau",
                 id:"eau",
                 id_api:76080,
+                quantite: 0.33,
             },
             {
                 nom:"Je ne bois pas",
                 id:"rien",
                 id_api:-1,
+                quantite: 0,
             },
         ],
         type : "checkbox",
@@ -174,26 +187,31 @@ const ls_q = [
                 nom:"Café",
                 id:"cafe",
                 id_api:18163,
+                quantite: 0.003,
             },
             {
                 nom:"Thé",
                 id:"the",
                 id_api:18020,
+                quantite: 0.003,
             },
             {
                 nom:"Chocolat chaud",
                 id:"chocolat",
                 id_api:18104,
+                quantite: 0.005,
             },
             {
                 nom:"Snacks",
                 id:"snacks",
                 id_api:31000,
+                quantite: 0.05,
             },
             {
                 nom:"Bonbons",
                 id:"bonbons",
                 id_api:31003,
+                quantite : 0.05,
             }
         ],
         type: "nombre-checkbox",
@@ -206,21 +224,25 @@ const ls_q = [
                 nom:"Viandes",
                 id:"viandes",
                 id_api:36003,
+                quantite: 0.15,
             },
             {
                 nom:"Poisson",
                 id:"poisson",
                 id_api:26054,
+                quantite : 0.1,
             },
             {
                 nom:"Féculents",
                 id:"feculents",
                 id_api:9810,
+                quantite : 0.2,
             },
             {
                 nom:"Légumes",
                 id:"legumes",
                 id_api:4021,
+                quantite : 0.2,
             }
         ],
         type: "checkbox",
@@ -293,54 +315,64 @@ pollution_numerique = {
 correspondances = {
     "Nourritures": [
         {
-            nom:" kg de Céréales",
+            nom:" bols de Céréales",
             id:"cereales",
             id_api:32022,
+            quantite: 0.04, // en kilogrammes
         },
         {
-            nom:" kg de Tartines",
+            nom:" tartines",
             id:"tartines",
             id_api:7410,
+            quantite: 0.03, // en kilogrammes
         },
         {
-            nom:" kg de Fruits",
+            nom:" fruits",
             id:"fruits",
             id_api:13620,
+            quantite: 0.1, // en kilogrammes
         },
         {
-            nom:" kg de Viennoiseries",
+            nom:" viennoiseries",
             id:"viennoiseries",
             id_api:7730,
+            quantite: 0.06, // en kilogrammes
         },
         {
-            nom:" kg de Jambon",
+            nom:" tranches de jambon",
             id:"jambon",
             id_api:28801,
+            quantite: 0.05, // en kilogrammes
         },
         {
-            nom:" kg de Oeufs",
+            nom:" oeufs",
             id:"oeufs",
             id_api:22000,
+            quantite: 0.05, // en kilogrammes
         },
         {
             nom:" kg de Viandes",
             id:"viandes",
             id_api:36003,
+            quantite: 1, // en kilogrammes
         },
         {
             nom:" kg de Poisson",
             id:"poisson",
             id_api:26054,
+            quantite: 1, // en kilogrammes
         },
         {
             nom:" kg de Féculents",
             id:"feculents",
             id_api:9810,
+            quantite: 1, // en kilogrammes
         },
         {
             nom:" kg de Légumes",
             id:"legumes",
             id_api:4021,
+            quantite: 1, // en kilogrammes
         },
     ],
     "Transports" : [
@@ -542,7 +574,7 @@ async function AfficherResultat(reponses) {
             const paragraphe_score = document.createElement("p")
             if (element?.id_api) {
                 RecupererImpactNourriture(element.id_api).then(impact => {
-                    paragraphe_score.textContent = Math.round(score/impact) + " " + element.nom
+                    paragraphe_score.textContent = Math.round(score/(impact*element.quantite)) + " " + element.nom
                 }).catch(erreur => console.log(erreur))
             } else {
                 paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.nom
@@ -610,34 +642,34 @@ async function CalculerScore(reponses) {
     console.log(reponses);
     let score = 0;
     if (reponses.has(1)) {
-        score += await ScoreNourriture(reponses.get(1), 1)
+        score += await ScoreNourriture(reponses.get(1), 1) * NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(2)) {
-        score += await ScoreNourriture(reponses.get(2), 2)
+        score += await ScoreNourriture(reponses.get(2), 2)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(3) && reponses.has(4)) {
-        score += pollution_transports[reponses.get(3)] * reponses.get(4);
+        score += pollution_transports[reponses.get(3)] * reponses.get(4) * NB_JOURS_PAR_SEMAINES;
      }
     if (reponses.has(6)) {
         if (typeof(reponses.get(6))==="string"){
-            score += pollution_numerique[reponses.get(6)];
+            score += pollution_numerique[reponses.get(6)] * NB_JOURS_PAR_SEMAINES;
         }else{
             for (const elt of reponses.get(6)) {
-                score += pollution_numerique[elt];
+                score += pollution_numerique[elt] * NB_JOURS_PAR_SEMAINES;
             }   // reponses.get(6).forEach(elt => score += pollution_numerique[elt])
         }
     }
     if (reponses.has(8)) {
-        score += await ScoreNourriture(reponses.get(8), 8)
+        score += await ScoreNourriture(reponses.get(8), 8)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(9)) {
-        score += await ScoreNourriture(reponses.get(9), 9)
+        score += await ScoreNourriture(reponses.get(9), 9)* NB_JOURS_PAR_SEMAINES
     }
     if (reponses.has(10) && reponses.has(11)) {
-        score += pollution_numerique["streaming"] * reponses.get(11);
+        score += pollution_numerique["streaming"] * reponses.get(11) * NB_JOURS_PAR_SEMAINES;
     }
     if (reponses.has(12) && reponses.has(13)) {
-        score += pollution_numerique["telephone"] * reponses.get(13);
+        score += pollution_numerique["telephone"] * reponses.get(13) * NB_JOURS_PAR_SEMAINES;
     }
     return score;
 }
@@ -664,19 +696,22 @@ async function ScoreNourriture(reponse_utilisateur, question) {
     question = ls_q[question - 1]
     if (typeof(reponse_utilisateur) === "string") {
         const id_agb = findAGB(question, reponse_utilisateur);
-        let impact = await RecupererImpactNourriture(id_agb);
-        score += impact;
+        const quantite = findQuantity(question, reponse_utilisateur);
+        const impact = await RecupererImpactNourriture(id_agb);
+        score += impact * quantite;
     } else if (Array.isArray(reponse_utilisateur)) {
         for (const rep of reponse_utilisateur) {
             const id_agb = findAGB(question, rep);
-            let impact = await RecupererImpactNourriture(id_agb);
-            score += impact;
+            const quantite = findQuantity(question, rep);
+            const impact = await RecupererImpactNourriture(id_agb);
+            score += impact * quantite;
         }
     } else if (typeof(reponse_utilisateur) === "object") {
         for (const rep of Object.keys(reponse_utilisateur)) {
             const id_agb = findAGB(question, rep);
-            let impact = await RecupererImpactNourriture(id_agb);
-            score += impact * reponse_utilisateur[rep];
+            const quantite = findQuantity(question, rep);
+            const impact = await RecupererImpactNourriture(id_agb);
+            score += impact * reponse_utilisateur[rep] * quantite;
         }
     }
     return score
@@ -707,7 +742,12 @@ function findAGB(question, reponse_utilisateur) {
     return question["reponse"][indice].id_api
 }
 
+function findQuantity(question, reponse_utilisateur) {
+    indice = checkId(question, reponse_utilisateur)
+    return question["reponse"][indice].quantite
+}
 
+const NB_JOURS_PAR_SEMAINES = 5;
 const reponses = new Map();
 document.querySelector("#bouton_demarrer").addEventListener("click", function () {
     AfficherQuestion(1);
