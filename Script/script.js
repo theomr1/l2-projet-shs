@@ -480,7 +480,9 @@ async function AfficherResultat(reponses) {
     objet_section_resultat += "</section>"
     main.innerHTML += objet_section_resultat
 
-    main.innerHTML += "<h1>Equivalents</h1>"
+    let section_equivalents = document.createElement("section")
+    section_equivalents.innerHTML += "<h1>Equivalents</h1>"
+    section_equivalents.innerHTML += "<p>Comme au petit déjeuner vous prenez :</p>"
     Object.keys(correspondances).forEach(partie => {
         const section = document.createElement("section")
         const titre_section = document.createElement("h2")
@@ -508,8 +510,9 @@ async function AfficherResultat(reponses) {
             article_section.append(paragraphe_score)
         })
         section.append(article_section)
-        main.append(section)
+        section_equivalents.append(section)
     })
+    main.append(section_equivalents)
 }
 
 function TrouverReponseUtilisateur(num_question) {
