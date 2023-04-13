@@ -483,7 +483,27 @@ async function AfficherResultat(reponses) {
     let section_equivalents = document.createElement("section")
     section_equivalents.id = "equivalents"
     section_equivalents.innerHTML += "<h1>Equivalents</h1>"
-    section_equivalents.innerHTML += "<p>Comme au petit déjeuner vous prenez :</p>"
+    section_reponses_utilisateur = document.createElement("section")
+    Array.from(reponses.keys()).forEach(question => {
+        const rep = reponses.get(question)
+        section_reponses_utilisateur.innerHTML += "<p>" + question + ":" + ls_q[parseInt(question)-1].question + "</p>"
+        if (typeof(rep) == "string" || typeof(rep) == "number") {
+            section_reponses_utilisateur.innerHTML += "<p>" + rep + "</p>"
+        } else if (Array.isArray(rep)){
+            section_reponses_utilisateur.innerHTML += "<ul>"
+            rep.forEach(rep_u => section_reponses_utilisateur.innerHTML += "<li>" + rep_u + "</li>")
+            section_reponses_utilisateur.innerHTML += "</ul>"
+        } else {
+            section_reponses_utilisateur.innerHTML += "<ul>"
+            Object.keys(rep).forEach(rep_u => {
+                section_reponses_utilisateur.innerHTML += "<li>" + rep[rep_u] + " " + rep_u + "</li>"
+            })
+            section_reponses_utilisateur.innerHTML += "</ul>"
+        } 
+        console.log(rep)
+        }
+    )
+    section_equivalents.append(section_reponses_utilisateur)
     Object.keys(correspondances).forEach(partie => {
         const section = document.createElement("section")
         const titre_section = document.createElement("h2")
