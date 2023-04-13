@@ -481,6 +481,7 @@ async function AfficherResultat(reponses) {
     main.innerHTML += objet_section_resultat
 
     let section_equivalents = document.createElement("section")
+    section_equivalents.id = "equivalents"
     section_equivalents.innerHTML += "<h1>Equivalents</h1>"
     section_equivalents.innerHTML += "<p>Comme au petit déjeuner vous prenez :</p>"
     Object.keys(correspondances).forEach(partie => {
