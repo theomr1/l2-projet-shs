@@ -463,6 +463,7 @@ function AfficherQuestion(num_question) {
 async function AfficherResultat(reponses) {
     score = await CalculerScore(reponses);
     main = document.querySelector("main");
+    const section_score = document.createElement("section")
     main.innerHTML = ""
     main.innerHTML = "<h1>Résultat</h1>";
     let objet_section_resultat = "<section id=res"
@@ -478,32 +479,45 @@ async function AfficherResultat(reponses) {
     paragraphe_score += "<p>kg de CO2/semaine</p>"
     objet_section_resultat += titre_paragraphe_score + paragraphe_score
     objet_section_resultat += "</section>"
-    main.innerHTML += objet_section_resultat
+    section_score.innerHTML += objet_section_resultat
+    const Conclusion = (rep, question) => {
+        if (rep == "rien") {
+            return "rien"
+        }
+        let res = ""
+        const id_rep = checkId(ls_q[question - 1], rep)
+        if (id_rep !== -1) {
+            res += ls_q[question - 1].reponse[id_rep].nom
+        } else {
+            res += rep
+        }
+        return res
+    }
+    Array.from(reponses.keys()).forEach(question => {
+        const article_question = document.createElement("article")
+        article_question.className = "affichageRep"
+        const rep = reponses.get(question)
+        article_question.innerHTML += "<p>" + question + ":" + ls_q[parseInt(question)-1].question + "</p>"
+        if (typeof(rep) == "string" || typeof(rep) == "number") {
+            article_question.innerHTML += "<p>" + Conclusion(rep, question) + "</p>"
+        } else if (Array.isArray(rep)){
+            const liste = document.createElement("ul")
+            liste.className = "affichageRep"
+            rep.forEach(rep_u => liste.innerHTML += "<li>" + Conclusion(rep_u, question) + "</li>")
+            article_question.append(liste)
+        } else {
+            const liste = document.createElement("ul")
+            liste.className = "affichageRep"
+            Object.keys(rep).forEach(rep_u => liste.innerHTML += "<li>" + rep[rep_u] + " " + Conclusion(rep_u, question) + "</li>")
+            article_question.append(liste)
+        } 
+        section_score.append(article_question)
+        }
+    )
 
     let section_equivalents = document.createElement("section")
     section_equivalents.id = "equivalents"
     section_equivalents.innerHTML += "<h1>Equivalents</h1>"
-    section_reponses_utilisateur = document.createElement("section")
-    Array.from(reponses.keys()).forEach(question => {
-        const rep = reponses.get(question)
-        section_reponses_utilisateur.innerHTML += "<p>" + question + ":" + ls_q[parseInt(question)-1].question + "</p>"
-        if (typeof(rep) == "string" || typeof(rep) == "number") {
-            section_reponses_utilisateur.innerHTML += "<p>" + rep + "</p>"
-        } else if (Array.isArray(rep)){
-            section_reponses_utilisateur.innerHTML += "<ul>"
-            rep.forEach(rep_u => section_reponses_utilisateur.innerHTML += "<li>" + rep_u + "</li>")
-            section_reponses_utilisateur.innerHTML += "</ul>"
-        } else {
-            section_reponses_utilisateur.innerHTML += "<ul>"
-            Object.keys(rep).forEach(rep_u => {
-                section_reponses_utilisateur.innerHTML += "<li>" + rep[rep_u] + " " + rep_u + "</li>"
-            })
-            section_reponses_utilisateur.innerHTML += "</ul>"
-        } 
-        console.log(rep)
-        }
-    )
-    section_equivalents.append(section_reponses_utilisateur)
     Object.keys(correspondances).forEach(partie => {
         const section = document.createElement("section")
         const titre_section = document.createElement("h2")
@@ -533,6 +547,7 @@ async function AfficherResultat(reponses) {
         section.append(article_section)
         section_equivalents.append(section)
     })
+    main.append(section_score)
     main.append(section_equivalents)
 }
 
@@ -683,10 +698,10 @@ function SkipQuestion(rep, num_question) {
 } 
 
 function checkId(question, id) {
-    const reponses = question["reponse"];
+    const reponses = question?.reponse;
     let resultat = -1;
     let i = 0;
-    while (i < reponses.length && resultat == -1) {
+    while (i < reponses?.length && resultat == -1) {
         if (reponses[i].id == id) {
             resultat = i;
         }

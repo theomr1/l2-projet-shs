@@ -105,3 +105,20 @@ section[id=equivalents] {
     border-style: none;
     width: 100%;
 }
+
+
+.affichageRep {
+    display: block;
+}
+
+ul.affichageRep li {
+    display: block;
+    text-align: center;
+    border: none;
+}
+
+ul.affichageRep>li:hover {
+    background-color: rgb(174, 241, 179);
+    box-shadow: none;
+    color: black;
+}
