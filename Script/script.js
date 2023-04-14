@@ -497,7 +497,7 @@ async function AfficherResultat(reponses) {
         const article_question = document.createElement("article")
         article_question.className = "affichageRep"
         const rep = reponses.get(question)
-        article_question.innerHTML += "<p>" + question + ":" + ls_q[parseInt(question)-1].question + "</p>"
+        article_question.innerHTML += "<p>" + ls_q[parseInt(question)-1].question + "</p>"
         if (typeof(rep) == "string" || typeof(rep) == "number") {
             article_question.innerHTML += "<p>" + Conclusion(rep, question) + "</p>"
         } else if (Array.isArray(rep)){
