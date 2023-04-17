@@ -125,6 +125,7 @@ button{
     background-color: #058d02;
     color: white;
     border-color: #058d02;
+    border-radius: 5px;
     margin:10px 10px;
     padding: 10px;
     font-size: 20px;
