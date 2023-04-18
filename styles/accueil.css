@@ -7,6 +7,10 @@ section{
     width: 80%;
 }
 
+#detail{
+    border:None
+}
+
 main ul li {
     list-style-type:none;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
@@ -120,10 +124,11 @@ ul.affichageRep li {
 }
 
 ul.affichageRep>li:hover {
-    background-color: rgb(174, 241, 179);
+    background-color: rgb(224, 246, 225);
     box-shadow: none;
     color: black;
 }
+
 
 article.affichageRep {
     margin-bottom: 3em;

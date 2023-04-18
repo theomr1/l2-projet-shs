@@ -342,7 +342,7 @@ correspondances = {
     ],
     "ECOLO LES LOULOUS":[
         {
-            intitule:"nombre de m² de foret brulée",
+            intitule:"m² de foret brulée",
             id:"parcelle",
             pollution:0.0301,
         }       
@@ -482,7 +482,7 @@ async function AfficherResultat(reponses) {
     section_score.innerHTML += objet_section_resultat
     const Conclusion = (rep, question) => {
         if (rep == "rien") {
-            return "rien"
+            return "Rien"
         }
         let res = ""
         const id_rep = checkId(ls_q[question - 1], rep)
@@ -493,6 +493,13 @@ async function AfficherResultat(reponses) {
         }
         return res
     }
+    const section_detail = document.createElement("section");
+    section_score.append(section_detail)
+    section_detail.id="detail"
+    const titre = document.createElement("h2");
+    titre.textContent="Afficher le détail de mes réponses";
+    section_detail.append(titre);
+
     Array.from(reponses.keys()).forEach(question => {
         const article_question = document.createElement("article")
         article_question.className = "affichageRep"
@@ -510,8 +517,21 @@ async function AfficherResultat(reponses) {
             liste.className = "affichageRep"
             Object.keys(rep).forEach(rep_u => liste.innerHTML += "<li>" + rep[rep_u] + " " + Conclusion(rep_u, question) + "</li>")
             article_question.append(liste)
-        } 
-        section_score.append(article_question)
+        }
+        article_question.style.display = "none"
+        titre.addEventListener("click", function afficherArticle() {
+            titre.textContent="Masquer le détail de mes réponses"
+            article_question.style.display = "block"
+            titre.addEventListener("click", function enleverArticle() {
+                titre.textContent="Afficher le détail de mes réponses"
+                article_question.style.display = "none"
+                titre.addEventListener("click", afficherArticle)
+                titre.removeEventListener("click", enleverArticle)
+            })
+            titre.removeEventListener("click", afficherArticle)
+        })
+
+        section_detail.append(article_question)
         }
     )
 
