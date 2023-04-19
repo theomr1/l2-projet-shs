@@ -136,3 +136,22 @@ article.affichageRep {
 article.affichageRep>p {
     margin-bottom: 1em;
 }
+
+section#detail>h2 {
+    text-align: center;
+    font-size: 1em;
+    font-weight: lighter;
+}
+
+h2.clickable:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+section#detail>h2.cliquee {
+    color: #ec9e91;
+}
+
+section#detail>h2 + article.affichageRep {
+    margin-top: 3em;
+}
