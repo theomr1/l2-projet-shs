@@ -168,3 +168,25 @@ em {
     font-style: italic;
     font-weight: bold;
 }
+
+/* Works on Firefox */
+* {
+  scrollbar-width: 15px;
+  scrollbar-color: rgb(0, 197, 33) rgb(214, 255, 201); /* scroll thumb and track */
+}
+
+/* Works on Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: 15px;
+  padding: 0;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgb(214, 255, 201);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(0, 197, 33);
+  border-radius: 20px;
+  border: 2px solid;
+}
