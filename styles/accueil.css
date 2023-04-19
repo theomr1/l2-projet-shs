@@ -1,7 +1,6 @@
 section{
     border:dashed 2px black;
     margin-bottom: 10px;
-    padding: 4px;
     display: block;
     margin: auto;
     width: 80%;
@@ -28,7 +27,7 @@ main ul {
     display: block;
     margin-left: 0;
     margin-right: 0;
-    padding: 0;
+    padding-left: 0;
     width: 100%;
     margin: auto;
 }
@@ -105,7 +104,6 @@ article {
 
 section[id=equivalents] {
     display: block;
-    padding: 0;
     margin: 0;
     border-style: none;
     width: 100%;

@@ -1,4 +1,4 @@
-body{
+body {
     position: relative;
     display: block;
     background-color: rgb(224, 246, 225);
@@ -33,7 +33,7 @@ nav {
 nav ul{
     list-style-type: none;
     display : flex;
-    padding: 0;
+    padding-left: 0;
     justify-content: center;
     text-align: center;
 }
@@ -63,11 +63,12 @@ nav ul li a:hover{
 
 main {
     position: relative;
+    min-height: 74vh;
 }
 
 footer {
     position: absolute;
-    bottom: 0;
+    bottom: auto;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     border-top: 1px solid black;
     text-align: right;
@@ -123,11 +124,6 @@ body *::selection {
 body h1::selection {
     background-color: #058d02;
     color: black;
-}
-
-body {
-    margin: 0;
-    padding: 0;
 }
 
 a {
