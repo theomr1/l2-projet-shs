@@ -425,28 +425,27 @@ function AfficherQuestion(num_question) {
         }
     }
     if (question.type == "number") {
-        if (question.sous_type === "heuresParJour") {
-            const reponse_utilisateur = main.querySelector("input[type=number]")
-            reponse_utilisateur.value = 1
-            reponse_utilisateur.addEventListener("focusout", () => {
+        const reponse_utilisateur = main.querySelector("input[type=number]")
+        reponse_utilisateur.value = 1
+        reponse_utilisateur.addEventListener("focusout", () => {
+            if (question.sous_type === "heuresParJour") {
                 if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1 || reponse_utilisateur.value > 23) {
                     reponse_utilisateur.value = 1;
                 }
-            })
-        } else {
-            const reponse_utilisateur = main.querySelector("input[type=number]")
-            reponse_utilisateur.value = 1
-            reponse_utilisateur.addEventListener("focusout", () => {
+            }
+            else{
                 if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1) {
                     reponse_utilisateur.value = 1;
                 }
-            })
-        }
+            }
+        })
     }
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
         const rep = TrouverReponseUtilisateur(num_question);
-        if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || (typeof(rep) == "object" && Object.keys(rep).length > 0))) {
+        if (typeof(rep) == "number" && question.sous_type=="heuresParJour" && rep>24){
+            alert("Il n'y a que 24h dans une journée !");   
+        } else if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || (typeof(rep) == "object" && Object.keys(rep).length > 0))) {
             reponses.set(num_question, rep);
             num_question = SkipQuestion(rep, num_question);
             if (num_question < ls_q.length) {
