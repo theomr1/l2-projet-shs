@@ -353,30 +353,30 @@ function IntegrerQuestion(dico){
     let res="<h1>"+dico["question"]+"</h1>";
     
     if (dico["type"]==="checkbox"){
-        res+="<ul id=checkbox>"
+        res+="<ul id=checkbox>";
         for (const i in dico["reponse"]){
             res+="<li><input type=checkbox"+" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+ dico["reponse"][i]["nom"]+"</p></label></li>";
         }
-        res+="</ul>"
+        res+="</ul>";
     } else if (dico["type"]==="number") {
-        res += "<div class=centrer><input type=number id=reponse_number></input></div></br>"
+        res += "<div class=centrer><input type=number id=reponse_number></input></div></br>";
     } else if (dico["type"] === "radio") {
-        res+="<ul id=radio>"
+        res+="<ul id=radio>";
         for (const i in dico["reponse"]){
             res+="<li><input type=radio name=rep id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label></li>";
         }
-        res+="</ul>"
+        res+="</ul>";
     }else if (dico["type"]==="nombre-checkbox"){
-        res += "<ul id=nombre-checkbox>"
+        res += "<ul id=nombre-checkbox>";
         for (const i in dico["reponse"]){
             res+="<li><input type=checkbox "+" id=" + dico["reponse"][i]["id"] + "><label for="+dico["reponse"][i]["id"]+"><p>"+dico["reponse"][i]["nom"]+"</p></label><input type=number id=reponse value=1></input></br></li>";
         }
-        res += "</ul>"
+        res += "</ul>";
     }
 
     const bouton_validation = "<div class=centrer><button id=validation>Valider</button></div>";
     res += bouton_validation;
-    return res
+    return res;
 }
 
 function AfficherQuestion(num_question) {
@@ -406,10 +406,10 @@ function AfficherQuestion(num_question) {
         } 
     }
     if (question.type == "nombre-checkbox") {
-        const reponse_utilisateur = main.querySelectorAll("li")
+        const reponse_utilisateur = main.querySelectorAll("li");
         for (const rep of reponse_utilisateur) {
-            const checkbox = rep.querySelector("input[type=checkbox]")
-            const entree_nombre = rep.querySelector("input[type=number]")
+            const checkbox = rep.querySelector("input[type=checkbox]");
+            const entree_nombre = rep.querySelector("input[type=number]");
             checkbox.addEventListener("input", () => {
                 if (checkbox.checked) {
                     entree_nombre.style.display = "block";
@@ -419,14 +419,14 @@ function AfficherQuestion(num_question) {
             })
             entree_nombre.addEventListener("focusout", function () {
                 if (entree_nombre.value == "" || entree_nombre.value < 1 || entree_nombre.value > 99) {
-                    entree_nombre.value = 1
+                    entree_nombre.value = 1;
                 }
             })
         }
     }
     if (question.type == "number") {
-        const reponse_utilisateur = main.querySelector("input[type=number]")
-        reponse_utilisateur.value = 1
+        const reponse_utilisateur = main.querySelector("input[type=number]");
+        reponse_utilisateur.value = 1;
         reponse_utilisateur.addEventListener("focusout", () => {
             if (question.sous_type === "heuresParJour") {
                 if (reponse_utilisateur.value == "" || reponse_utilisateur.value < 1 || reponse_utilisateur.value > 23) {
@@ -462,116 +462,116 @@ function AfficherQuestion(num_question) {
 async function AfficherResultat(reponses) {
     const score = await CalculerScore(reponses);
     const main = document.querySelector("main");
-    const section_score = document.createElement("section")
-    main.innerHTML = ""
+    const section_score = document.createElement("section");
+    main.innerHTML = "";
     main.innerHTML = "<h1>Résultat</h1>";
-    let objet_section_resultat = "<section id=res"
+    let objet_section_resultat = "<section id=res";
     if (score < 70) {
-        objet_section_resultat += " class=petite>"
+        objet_section_resultat += " class=petite>";
     } else if (score < 140) {
-        objet_section_resultat += " class=moy>"
+        objet_section_resultat += " class=moy>";
     } else {
-        objet_section_resultat += " class=grande>"
+        objet_section_resultat += " class=grande>";
     } //sources des limites : ChatGPT avec le prompt "Dis moi ce qu'est une faible, une moyenne et une forte émission de CO2 pour une personne en une semaine."
     let titre_paragraphe_score = "<h2>Score</h2>";
-    let paragraphe_score =  "<p id=score><strong>" + Math.round(score) + "</strong></p>"
-    paragraphe_score += "<p>kg de CO2/semaine</p>"
-    objet_section_resultat += titre_paragraphe_score + paragraphe_score
-    objet_section_resultat += "</section>"
-    section_score.innerHTML += objet_section_resultat
+    let paragraphe_score =  "<p id=score><strong>" + Math.round(score) + "</strong></p>";
+    paragraphe_score += "<p>kg de CO2/semaine</p>";
+    objet_section_resultat += titre_paragraphe_score + paragraphe_score;
+    objet_section_resultat += "</section>";
+    section_score.innerHTML += objet_section_resultat;
     const Conclusion = (rep, question) => {
         if (rep == "rien") {
-            return "Rien"
+            return "Rien";
         }
-        let res = ""
-        const id_rep = checkId(ls_q[question - 1], rep)
+        let res = "";
+        const id_rep = checkId(ls_q[question - 1], rep);
         if (id_rep !== -1) {
-            res += ls_q[question - 1].reponse[id_rep].nom
+            res += ls_q[question - 1].reponse[id_rep].nom;
         } else {
-            res += rep
+            res += rep;
         }
-        return res
+        return res;
     }
     const section_detail = document.createElement("section");
-    section_score.append(section_detail)
-    section_detail.id="detail"
+    section_score.append(section_detail);
+    section_detail.id="detail";
     const titre = document.createElement("h2");
-    titre.classList.add("clickable") 
+    titre.classList.add("clickable");
     titre.textContent="Afficher le détail de mes réponses...";
     section_detail.append(titre);
 
     Array.from(reponses.keys()).forEach(question => {
-        const article_question = document.createElement("article")
-        article_question.className = "affichageRep"
-        const rep = reponses.get(question)
-        article_question.innerHTML += "<p>" + ls_q[parseInt(question)-1].question + "</p>"
+        const article_question = document.createElement("article");
+        article_question.className = "affichageRep";
+        const rep = reponses.get(question);
+        article_question.innerHTML += "<p>" + ls_q[parseInt(question)-1].question + "</p>";
         if (typeof(rep) == "string" || typeof(rep) == "number") {
-            article_question.innerHTML += "<p>" + Conclusion(rep, question) + "</p>"
+            article_question.innerHTML += "<p>" + Conclusion(rep, question) + "</p>";
         } else if (Array.isArray(rep)){
-            const liste = document.createElement("ul")
-            liste.className = "affichageRep"
-            rep.forEach(rep_u => liste.innerHTML += "<li>" + Conclusion(rep_u, question) + "</li>")
-            article_question.append(liste)
+            const liste = document.createElement("ul");
+            liste.className = "affichageRep";
+            rep.forEach(rep_u => liste.innerHTML += "<li>" + Conclusion(rep_u, question) + "</li>");
+            article_question.append(liste);
         } else {
-            const liste = document.createElement("ul")
-            liste.className = "affichageRep"
-            Object.keys(rep).forEach(rep_u => liste.innerHTML += "<li>" + rep[rep_u] + " " + Conclusion(rep_u, question) + "</li>")
-            article_question.append(liste)
+            const liste = document.createElement("ul");
+            liste.className = "affichageRep";
+            Object.keys(rep).forEach(rep_u => liste.innerHTML += "<li>" + rep[rep_u] + " " + Conclusion(rep_u, question) + "</li>");
+            article_question.append(liste);
         }
-        article_question.style.display = "none"
+        article_question.style.display = "none";
         titre.addEventListener("click", function afficherArticle() {
-            titre.textContent="Masquer le détail de mes réponses"
-            titre.classList.add("cliquee")
-            article_question.style.display = "block"
+            titre.textContent="Masquer le détail de mes réponses";
+            titre.classList.add("cliquee");
+            article_question.style.display = "block";
             titre.addEventListener("click", function enleverArticle() {
-                titre.textContent="Afficher le détail de mes réponses..."
-                article_question.style.display = "none"
-                titre.classList.remove("cliquee")
-                titre.addEventListener("click", afficherArticle)
-                titre.removeEventListener("click", enleverArticle)
+                titre.textContent="Afficher le détail de mes réponses...";
+                article_question.style.display = "none";
+                titre.classList.remove("cliquee");
+                titre.addEventListener("click", afficherArticle);
+                titre.removeEventListener("click", enleverArticle);
             })
-            titre.removeEventListener("click", afficherArticle)
+            titre.removeEventListener("click", afficherArticle);
         })
 
-        section_detail.append(article_question)
+        section_detail.append(article_question);
         }
     )
 
-    let section_equivalents = document.createElement("section")
-    section_equivalents.id = "equivalents"
-    section_equivalents.innerHTML += "<h1>Equivalents</h1>"
+    let section_equivalents = document.createElement("section");
+    section_equivalents.id = "equivalents";
+    section_equivalents.innerHTML += "<h1>Equivalents</h1>";
     Object.keys(correspondances).forEach(partie => {
-        const section = document.createElement("section")
-        const titre_section = document.createElement("h2")
-        const article_section = document.createElement("article")
-        titre_section.textContent = partie
-        titre_section.classList.add("clickable")
+        const section = document.createElement("section");
+        const titre_section = document.createElement("h2");
+        const article_section = document.createElement("article");
+        titre_section.textContent = partie;
+        titre_section.classList.add("clickable");
         titre_section.addEventListener("click", function afficherArticle() {
-            article_section.style.display = "block"
+            article_section.style.display = "block";
             titre_section.addEventListener("click", function enleverArticle() {
-                article_section.removeAttribute("style")
-                titre_section.addEventListener("click", afficherArticle)
-                titre_section.removeEventListener("click", enleverArticle)
+                article_section.style.display = "none";
+                titre_section.addEventListener("click", afficherArticle);
+                titre_section.removeEventListener("click", enleverArticle);
             })
-            titre_section.removeEventListener("click", afficherArticle)
+            titre_section.removeEventListener("click", afficherArticle);
         })
-        section.append(titre_section)
+        section.append(titre_section);
         correspondances[partie].forEach(element => {
-            const paragraphe_score = document.createElement("p")
+            const paragraphe_score = document.createElement("p");
             if (element?.id_api) {
                 RecupererImpactNourriture(element.id_api).then(impact => {
-                    paragraphe_score.textContent = Math.round(score/(impact*element.quantite)) + " " + element.intitule
-                }).catch(erreur => console.log(erreur))
+                    paragraphe_score.textContent = Math.round(score/(impact*element.quantite)) + " " + element.intitule;
+                }).catch(erreur => console.log(erreur));
             } else {
-                paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.intitule
+                paragraphe_score.textContent = Math.round(score/element.pollution) + " " + element.intitule;
             }
-            article_section.append(paragraphe_score)
+            article_section.append(paragraphe_score);
         })
-        section.append(article_section)
-        section_equivalents.append(section)
+        section.append(article_section);
+        section_equivalents.append(section);
     })
-    main.append(section_score)
-    main.append(section_equivalents)
+    main.append(section_score);
+    main.append(section_equivalents);
 }
 
 function TrouverReponseUtilisateur(num_question) {
@@ -583,7 +583,7 @@ function TrouverReponseUtilisateur(num_question) {
         } else {
             const rep = new Array();
             for (const checkbox of reponse_utilisateur) {
-                rep.push(checkbox.id)
+                rep.push(checkbox.id);
             }
             if (rep.length === 1) {
                 return rep[0];
@@ -602,14 +602,14 @@ function TrouverReponseUtilisateur(num_question) {
         let i = 0; let rep="";
         while (i < reponse_utilisateur.length &&rep==="") {
             if (reponse_utilisateur[i].checked) {
-                rep = reponse_utilisateur[i].id
+                rep = reponse_utilisateur[i].id;
             }
-            i += 1
+            i += 1;
         }
         return rep
     }else if (question.type == "nombre-checkbox") {
         const ls_li = document.querySelectorAll("li");
-        const reponse_utilisateur={}
+        const reponse_utilisateur={};
         for (const uneLi of ls_li){
             if (uneLi.querySelector("input[type=checkbox]:checked")!==null){
                 const clef = uneLi.querySelector("input[type=checkbox]:checked").id;
@@ -630,42 +630,42 @@ async function CalculerScore(reponses) {
     console.log(reponses);
     let score = 0;
     if (reponses.has(1)) {
-        score += await ScoreNourriture(reponses.get(1), 1) * NB_JOURS_PAR_SEMAINES
+        score += await ScoreNourriture(reponses.get(1), 1) * NB_JOURS_PAR_SEMAINES;
     }
     if (reponses.has(2)) {
-        score += await ScoreNourriture(reponses.get(2), 2)* NB_JOURS_PAR_SEMAINES
+        score += await ScoreNourriture(reponses.get(2), 2)* NB_JOURS_PAR_SEMAINES;
     }
     if (reponses.has(4)) {
-        const indice = checkId(ls_q[2], reponses.get(2+1))
+        const indice = checkId(ls_q[2], reponses.get(2+1));
         const pollution = ls_q[2].reponse[indice].pollution * reponses.get(4) * NB_JOURS_PAR_SEMAINES;
-        score += pollution
+        score += pollution;
     }
     if (reponses.has(6)) {
         if (typeof(reponses.get(6))==="string"){
-            const indice = checkId(ls_q[5], reponses.get(6))
+            const indice = checkId(ls_q[5], reponses.get(6));
             const pollution = ls_q[5].reponse[indice].pollution * NB_JOURS_PAR_SEMAINES;
-            score += pollution
+            score += pollution;
         }else{
             for (const elt of reponses.get(6)) {
-                const indice = checkId(ls_q[5], elt)
+                const indice = checkId(ls_q[5], elt);
                 const pollution = ls_q[5].reponse[indice].pollution * NB_JOURS_PAR_SEMAINES;
-                score += pollution
+                score += pollution;
             }
         }
     }
     if (reponses.has(8)) {
-        score += await ScoreNourriture(reponses.get(8), 8)* NB_JOURS_PAR_SEMAINES
+        score += await ScoreNourriture(reponses.get(8), 8)* NB_JOURS_PAR_SEMAINES;
     }
     if (reponses.has(9)) {
-        score += await ScoreNourriture(reponses.get(9), 9)* NB_JOURS_PAR_SEMAINES
+        score += await ScoreNourriture(reponses.get(9), 9)* NB_JOURS_PAR_SEMAINES;
     }
     if (reponses.has(11)) {
         const pollution = ls_q[10].pollution * reponses.get(11) * NB_JOURS_PAR_SEMAINES;
-        score += pollution
+        score += pollution;
     }
     if (reponses.has(13)) {
         const pollution = ls_q[12].pollution * reponses.get(13) * NB_JOURS_PAR_SEMAINES;
-        score += pollution
+        score += pollution;
     }
     return score;
 }
@@ -688,8 +688,8 @@ async function RecupererImpactNourriture(id_agb) {
 }
 
 async function ScoreNourriture(reponse_utilisateur, question) {
-    let score = 0
-    question = ls_q[question - 1]
+    let score = 0;
+    question = ls_q[question - 1];
     if (typeof(reponse_utilisateur) === "string") {
         const id_agb = findAGB(question, reponse_utilisateur);
         const quantite = findQuantity(question, reponse_utilisateur);
@@ -710,14 +710,14 @@ async function ScoreNourriture(reponse_utilisateur, question) {
             score += impact * reponse_utilisateur[rep] * quantite;
         }
     }
-    return score
+    return score;
 }
 
 function SkipQuestion(rep, num_question) {
     if ([3,5,7,10,12].indexOf(num_question) !== -1 && rep === "rien") {
         return num_question + 1;
     }
-    return num_question
+    return num_question;
 } 
 
 function checkId(question, id) {
@@ -730,17 +730,17 @@ function checkId(question, id) {
         }
         i += 1;
     }
-    return resultat
+    return resultat;
 }
 
 function findAGB(question, reponse_utilisateur) {
-    const indice = checkId(question, reponse_utilisateur)
-    return question["reponse"][indice].id_api
+    const indice = checkId(question, reponse_utilisateur);
+    return question["reponse"][indice].id_api;
 }
 
 function findQuantity(question, reponse_utilisateur) {
-    const indice = checkId(question, reponse_utilisateur)
-    return question["reponse"][indice].quantite
+    const indice = checkId(question, reponse_utilisateur);
+    return question["reponse"][indice].quantite;
 }
 
 const NB_JOURS_PAR_SEMAINES = 5;
