@@ -148,6 +148,18 @@ h2.clickable:hover {
     cursor: pointer;
 }
 
+section#equivalents h2.clickable {
+    padding-top: 1em;
+    padding-bottom: 1em;
+    margin: 0;
+}
+
+section#detail>h2.clickable {
+    display: block;
+    max-width: max-content;
+    margin: 0 auto 2em;
+}
+
 section#detail>h2.cliquee {
     color: #ec9e91;
 }
