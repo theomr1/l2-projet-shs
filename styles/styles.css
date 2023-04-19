@@ -2,7 +2,7 @@ body{
     position: relative;
     display: block;
     background-color: rgb(224, 246, 225);
-    min-width: 100vw;
+    min-width: 100%;
     min-height: 100vh;
     margin: 0;
     padding: 0;
