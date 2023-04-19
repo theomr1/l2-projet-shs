@@ -549,7 +549,7 @@ async function AfficherResultat(reponses) {
         titre_section.addEventListener("click", function afficherArticle() {
             article_section.style.display = "block"
             titre_section.addEventListener("click", function enleverArticle() {
-                article_section.style.display = "none"
+                article_section.removeAttribute("style")
                 titre_section.addEventListener("click", afficherArticle)
                 titre_section.removeEventListener("click", enleverArticle)
             })
