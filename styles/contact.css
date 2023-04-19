@@ -1,5 +1,5 @@
 section {
-    margin: 0 10em;
+    margin: 0;
     padding: 0;
 }
 
@@ -13,3 +13,16 @@ main p {
     font-family:Verdana, Geneva, Tahoma, sans-serif;
 }
 
+p#git {
+    display: block;
+    text-align: center;
+    width: fit-content;
+    max-width: 75%;
+    margin: auto;
+}
+
+p#git a {
+    text-decoration: none;
+    font-size: 1.5em;
+    display: inline;
+}

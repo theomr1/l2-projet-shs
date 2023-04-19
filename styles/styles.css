@@ -1,8 +1,19 @@
 body{
+    position: relative;
+    display: block;
     background-color: rgb(224, 246, 225);
+    min-width: 100vw;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
 }
 
 header{
+    position: sticky;
+    top: 0%;
+    z-index: 1;
+    display: block;
+    background-color: rgb(224, 246, 225);
     border-bottom: 1px solid black;
 }
 
@@ -10,6 +21,13 @@ h2{
     text-align: center;
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     justify-content: center;
+}
+
+nav {
+    position: relative;
+    padding-top: 1px;
+    height: max-content;
+    background-color: rgb(224, 246, 225);
 }
 
 nav ul{
@@ -43,14 +61,18 @@ nav ul li a:hover{
     box-shadow: none;
 }
 
+main {
+    position: relative;
+}
+
 footer {
     position: absolute;
-    bottom: 0%;
+    bottom: 0;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     border-top: 1px solid black;
     text-align: right;
-    position:static;
     margin-top: 30px;
+    width: 100%;
 }
 
 footer p{

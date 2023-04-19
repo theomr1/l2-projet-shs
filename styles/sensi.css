@@ -15,3 +15,7 @@ main ul{
     margin-right: 1em;
     margin-top: 2em;
 }
+
+footer {
+    bottom: auto;
+}
