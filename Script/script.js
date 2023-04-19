@@ -320,7 +320,7 @@ const ls_q = [
     },
 ];
  
-correspondances = {
+const correspondances = {
     "Nourritures": [
         ls_q[0].reponse[0],
         ls_q[0].reponse[1],
@@ -340,9 +340,9 @@ correspondances = {
         ls_q[5].reponse[1],
         ls_q[5].reponse[2],
     ],
-    "ECOLO LES LOULOUS":[
+    "Ecologiques":[
         {
-            intitule:"m² de foret brulée",
+            intitule:"m² de forêt brûlée",
             id:"parcelle",
             pollution:0.0301,
         }       
@@ -381,7 +381,7 @@ function IntegrerQuestion(dico){
 
 function AfficherQuestion(num_question) {
     const question = ls_q[num_question-1];
-    main = document.querySelector("main");
+    const main = document.querySelector("main");
     main.innerHTML = "";
     const html = IntegrerQuestion(question);
     main.innerHTML += html;
@@ -396,7 +396,7 @@ function AfficherQuestion(num_question) {
                 }
             })
             let reste = main.querySelectorAll("input[type=checkbox]:not(#rien)");
-            for (checkbox of reste) {
+            for (const checkbox of reste) {
                 checkbox.addEventListener("click", function dechocher_rien() {
                     if (this.checked) {
                         reponse_utilisateur[reponse_utilisateur.length - 1].checked = false;
@@ -445,7 +445,7 @@ function AfficherQuestion(num_question) {
     }
     const bouton_validation = main.querySelector("#validation");
     bouton_validation.addEventListener("click", function continuer() {
-        rep = TrouverReponseUtilisateur(num_question);
+        const rep = TrouverReponseUtilisateur(num_question);
         if ((typeof(rep) == "number" && rep > 0) || (Array.isArray(rep) && rep.length > 0) || (typeof(rep) == "string" && rep != "" || (typeof(rep) == "object" && Object.keys(rep).length > 0))) {
             reponses.set(num_question, rep);
             num_question = SkipQuestion(rep, num_question);
@@ -461,8 +461,8 @@ function AfficherQuestion(num_question) {
 }
 
 async function AfficherResultat(reponses) {
-    score = await CalculerScore(reponses);
-    main = document.querySelector("main");
+    const score = await CalculerScore(reponses);
+    const main = document.querySelector("main");
     const section_score = document.createElement("section")
     main.innerHTML = ""
     main.innerHTML = "<h1>Résultat</h1>";
@@ -497,7 +497,8 @@ async function AfficherResultat(reponses) {
     section_score.append(section_detail)
     section_detail.id="detail"
     const titre = document.createElement("h2");
-    titre.textContent="Afficher le détail de mes réponses";
+    titre.classList.add("clickable") 
+    titre.textContent="Afficher le détail de mes réponses...";
     section_detail.append(titre);
 
     Array.from(reponses.keys()).forEach(question => {
@@ -521,10 +522,12 @@ async function AfficherResultat(reponses) {
         article_question.style.display = "none"
         titre.addEventListener("click", function afficherArticle() {
             titre.textContent="Masquer le détail de mes réponses"
+            titre.classList.add("cliquee")
             article_question.style.display = "block"
             titre.addEventListener("click", function enleverArticle() {
-                titre.textContent="Afficher le détail de mes réponses"
+                titre.textContent="Afficher le détail de mes réponses..."
                 article_question.style.display = "none"
+                titre.classList.remove("cliquee")
                 titre.addEventListener("click", afficherArticle)
                 titre.removeEventListener("click", enleverArticle)
             })
@@ -543,6 +546,7 @@ async function AfficherResultat(reponses) {
         const titre_section = document.createElement("h2")
         const article_section = document.createElement("article")
         titre_section.textContent = partie
+        titre_section.classList.add("clickable")
         titre_section.addEventListener("click", function afficherArticle() {
             article_section.style.display = "block"
             titre_section.addEventListener("click", function enleverArticle() {
@@ -607,7 +611,7 @@ function TrouverReponseUtilisateur(num_question) {
     }else if (question.type == "nombre-checkbox") {
         const ls_li = document.querySelectorAll("li");
         const reponse_utilisateur={}
-        for (uneLi of ls_li){
+        for (const uneLi of ls_li){
             if (uneLi.querySelector("input[type=checkbox]:checked")!==null){
                 const clef = uneLi.querySelector("input[type=checkbox]:checked").id;
                 const val = uneLi.querySelector("input[type=number]").value;
@@ -676,7 +680,7 @@ async function RecupererImpactNourriture(id_agb) {
         } else if (data["results"].length > 1) {
             return 0;
         }
-        impact = data["results"][0].Changement_climatique;
+        const impact = data["results"][0].Changement_climatique;
         return impact;
     } catch (error) {
         console.log(error);
@@ -731,12 +735,12 @@ function checkId(question, id) {
 }
 
 function findAGB(question, reponse_utilisateur) {
-    indice = checkId(question, reponse_utilisateur)
+    const indice = checkId(question, reponse_utilisateur)
     return question["reponse"][indice].id_api
 }
 
 function findQuantity(question, reponse_utilisateur) {
-    indice = checkId(question, reponse_utilisateur)
+    const indice = checkId(question, reponse_utilisateur)
     return question["reponse"][indice].quantite
 }
 
