@@ -346,6 +346,50 @@ const correspondances = {
             id:"parcelle",
             pollution:0.0301,
         }       
+    ],
+    "Electroménagers" : [
+        {
+            intitule:"années d'utilisations d'un lave-linge",
+            id:"lave-linge",
+            pollution:21.69,
+        },
+        {
+            intitule:"années d'utilisations d'un four",
+            id:"four",
+            pollution: 6.30,
+        },
+        {
+            intitule: "années d'utilisations d'un climatiseur",
+            id:"clim",
+            pollution: 18.26,
+        }
+    ],
+    "Habits": [
+        {
+            intitule:"paires de chaussures",
+            id:"chaussures",
+            pollution:13,
+        },
+        {
+            intitule:"pulls en laine",
+            id:"chaussures",
+            pollution:52.94,
+        },
+        {
+            intitule:"T-shirts en coton",
+            id:"tshirt",
+            pollution:5.14,
+        },
+        {
+            intitule:"jeans",
+            id:"jean",
+            pollution: 22.68, 
+        },
+        {
+            intitule:"manteaux",
+            id:"manto",
+            pollution: 85.72,
+        }
     ]
 }
 
@@ -532,7 +576,6 @@ async function AfficherResultat(reponses) {
             })
             titre.removeEventListener("click", afficherArticle);
         })
-
         section_detail.append(article_question);
         }
     )
