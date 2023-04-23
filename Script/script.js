@@ -389,7 +389,7 @@ const correspondances = {
             intitule:"manteaux",
             id:"manto",
             pollution: 85.72,
-        }
+        } //https://impactco2.fr/
     ]
 }
 
