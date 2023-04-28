@@ -189,3 +189,53 @@ em {
   border-radius: 20px;
   border: 2px solid rgb(214, 255, 201);
 }
+
+.ouverture {
+  animation-name: ouverture;
+  animation-duration:0.5s;
+  animation-iteration-count: 1;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+@keyframes ouverture {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+.fermeture {
+  animation-name: fermeture;
+  animation-duration:0.5s;
+  animation-iteration-count: 1;
+  animation-timing-function: ease;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fermeture {
+  from {
+    transform: rotate(90deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.equivalent {
+    position: relative;
+}
+
+.equivalent:not(.ouverture):not(.fermeture):hover {
+    background-color: rgb(99, 249, 186);
+}
+
+.triangle {
+    width : 20px;
+    position : absolute;
+    top : 1.8em;
+    right : 2em;
+}
+

@@ -682,15 +682,28 @@ async function AfficherResultat(reponses) {
     Object.keys(correspondances).forEach(partie => {
         const section = document.createElement("section");
         const titre_section = document.createElement("h2");
+        section.className = "equivalent"
+
+        const triangle = document.createElement("img")
+        triangle.src = "./images/triangle.png"
+        triangle.className = "triangle"
+        section.append(triangle)
+
         const article_section = document.createElement("article");
         titre_section.textContent = partie;
         titre_section.classList.add("clickable");
         titre_section.addEventListener("click", function afficherArticle() {
             article_section.style.display = "block";
+            triangle.classList.remove("fermeture")
+            triangle.classList.add("ouverture")
+            section.style.backgroundColor = "rgb(99, 249, 186)"
             titre_section.addEventListener("click", function enleverArticle() {
                 article_section.style.display = "none";
+                triangle.classList.add("fermeture")
+                triangle.classList.remove("ouverture")
                 titre_section.addEventListener("click", afficherArticle);
                 titre_section.removeEventListener("click", enleverArticle);
+                section.style.removeProperty("background-color")
             })
             titre_section.removeEventListener("click", afficherArticle);
         })
