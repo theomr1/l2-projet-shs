@@ -956,20 +956,23 @@ document.querySelector("#bouton_demarrer").addEventListener("click", function ()
 });
 
 
+
 const positionElement = (event)=> {
     event.target.style.cursor = "none" //pour que le curseur ne se change pas peu importe l'element
     const mouseX = event.clientX;
     const mouseY = event.clientY;
     const reineDesNeiges = document.querySelector('#reineDesNeiges');
     reineDesNeiges.style.display = "block"
-    reineDesNeiges.style.transform = `translate3d(${mouseX - 50}px, ${mouseY - 50}px, 0)`;
+    reineDesNeiges.style.left = `${mouseX - 50}px`;
+    reineDesNeiges.style.top = `${mouseY - 50}px`;
 }
+
 const reineDesNeiges = document.createElement('img')
 reineDesNeiges.src = "./images/tete-reine-des-neiges.png"; //lien
 reineDesNeiges.id = "reineDesNeiges"; //id
 reineDesNeiges.style.width = "100px"; //taille
 reineDesNeiges.style.display = "none"
-reineDesNeiges.style.position = "absolute"; //position
+reineDesNeiges.style.position = "fixed"; //position
 reineDesNeiges.style.top = 0
 reineDesNeiges.style.left = 0
 reineDesNeiges.style.zIndex = "1000"; //pour que l'image soit au dessus de tout
