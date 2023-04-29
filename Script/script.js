@@ -967,6 +967,21 @@ const positionElement = (event)=> {
     reineDesNeiges.style.top = `${mouseY - 50}px`;
 }
 
+window.addEventListener('click', async function() {
+    const reineDesNeiges = document.querySelector('#reineDesNeiges');
+    reineDesNeiges.src = "./images/tete-reine-des-neiges-cling.png";
+    reineDesNeiges.style.transform = "scale(1.5)"
+    setTimeout((reineDesNeiges) => {
+        reineDesNeiges.src = "./images/tete-reine-des-neiges.png"
+        reineDesNeiges.style.removeProperty("transform")
+    }, 200, reineDesNeiges)
+})
+
+window.addEventListener("scroll", function() {
+    const reineDesNeiges = document.querySelector('#reineDesNeiges');
+    reineDesNeiges.style.display = "none"
+})
+
 const reineDesNeiges = document.createElement('img')
 reineDesNeiges.src = "./images/tete-reine-des-neiges.png"; //lien
 reineDesNeiges.id = "reineDesNeiges"; //id
