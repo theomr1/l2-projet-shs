@@ -228,6 +228,37 @@ em {
     position: relative;
 }
 
+input {
+    accent-color: rgb(0, 146, 73);
+}
+
+
+@keyframes tourner {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    } 
+}
+
+ul#checkbox li:hover, ul#radio li:hover {
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+input:checked {
+    animation-name: tourner;
+    animation-duration: 0.5s;
+    animation-iteration-count: 1;
+    animation-timing-function: ease;
+    animation-fill-mode: forwards;
+}
+
+
 .equivalent:not(.ouverture):not(.fermeture):hover {
     background-color: rgb(200, 255, 232);
 }
