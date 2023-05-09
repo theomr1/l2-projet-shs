@@ -351,7 +351,7 @@ Chaque équivalence a besoin :
 */
 
 const correspondances = {
-    "Nourritures": [
+    "Nourriture": [
         ls_q[0].reponse[0],
         ls_q[0].reponse[1],
         ls_q[0].reponse[2],
@@ -365,31 +365,31 @@ const correspondances = {
         ls_q[2].reponse[2],
         ls_q[2].reponse[3],
     ],
-    "Numériques": [
+    "Numérique": [
         ls_q[5].reponse[0],
         ls_q[5].reponse[1],
         ls_q[5].reponse[2],
     ],
-    "Ecologiques":[
+    "Ecologique":[
         {
             intitule:"m² de forêt brûlée",
             id:"parcelle",
             pollution:0.0301,
         }       
     ],
-    "Electroménagers" : [
+    "Electroménager" : [
         {
-            intitule:"années d'utilisations d'un lave-linge",
+            intitule:"années d'utilisation d'un lave-linge",
             id:"lave-linge",
             pollution:21.69,
         },
         {
-            intitule:"années d'utilisations d'un four",
+            intitule:"années d'utilisation d'un four",
             id:"four",
             pollution: 6.30,
         },
         {
-            intitule: "années d'utilisations d'un climatiseur",
+            intitule: "années d'utilisation d'un climatiseur",
             id:"clim",
             pollution: 18.26,
         }
