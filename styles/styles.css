@@ -1,9 +1,4 @@
 .background {
-    background-image: url("../images/background.jpg");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     position: fixed;
     top: 0;
     left: 0;
