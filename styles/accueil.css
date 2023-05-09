@@ -165,3 +165,16 @@ section#detail>h2.cliquee {
 section#detail>h2 + article.affichageRep {
     margin-top: 3em;
 }
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.equivalent article {
+    animation: apparition 0.5s ease-in-out;
+}
